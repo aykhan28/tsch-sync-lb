@@ -1,0 +1,123 @@
+{
+  "A1": {
+    "bits": "0101",
+    "symbol_value_msb_first": 5,
+    "symbol_value_lsb_first_802154": 10,
+    "chips_symbol_5": "00110101001000101110110110011100",
+    "chips_symbol_10": "01111011100011001001011000000111",
+    "chips_symbol_0": "11011001110000110101001000101110",
+    "cooja_msk_table_check": {
+      "source": "third_party/contiki-ng/tools/cooja/java/org/contikios/cooja/mspmote/interfaces/Msp802154BitErrorRadio.java",
+      "symbols_matching": 16
+    },
+    "chip_rate_mcps": 2.0,
+    "bit_rate_kbps": 250.0,
+    "symbol_rate_ksps": 62.5,
+    "chips_per_symbol": 32,
+    "bits_per_symbol": 4,
+    "processing_gain_linear": 8.0,
+    "processing_gain_db": 9.030899869919436
+  },
+  "A2": {
+    "timing_us": {
+      "CCAOffset": 1800,
+      "CCA": 128,
+      "TxOffset": 2120,
+      "RxWait": 2200,
+      "RxAckDelay": 800,
+      "TxAckDelay": 1000,
+      "AckWait": 400,
+      "MaxAck": 2400,
+      "MaxTx": 4256,
+      "TimeslotLength": 10000,
+      "RxOffset": 1020
+    },
+    "max_frame_psdu_bytes": 127,
+    "max_frame_airtime_us": 4256,
+    "max_frame_matches_contiki_MaxTx": true,
+    "tx_end_us": 6376,
+    "ack_start_us": 7376,
+    "ack_listen_window_us": [
+      7176,
+      7576
+    ],
+    "ack_airtime_us": {
+      "imm_ack_5B": 352,
+      "enh_ack_17B": 736,
+      "max_ack_bound": 2400
+    },
+    "slot_end_after_ack_us": {
+      "imm_ack_5B": 7728,
+      "enh_ack_17B": 8112,
+      "max_ack_bound": 9776
+    },
+    "remaining_margin_us": {
+      "imm_ack_5B": 2272,
+      "enh_ack_17B": 1888,
+      "max_ack_bound": 224
+    },
+    "late_by_guard_eack_end_us": 9212,
+    "late_by_guard_margin_us": 788
+  },
+  "A3": {
+    "relative_drift_us_per_s": 60.0,
+    "def1_threshold_us_TsRxWait_over_2": 1100.0,
+    "def1_max_time_s": 18.333333333333332,
+    "def2_threshold_us_half_of_one_sided": 550.0,
+    "def2_max_time_s": 9.166666666666666,
+    "safety_factor": 2.0,
+    "recommended_resync_period_s": 4,
+    "offset_at_resync_us": 240.0
+  },
+  "A4": {
+    "model": "E[T_unsync] = T_EB*(N-1/2) + T_slot + (N_JOIN+N_6P)*L*T_slot",
+    "N_JOIN": 3,
+    "N_6P": 2,
+    "L": 101,
+    "T_slot_s": 0.01,
+    "examples": {
+      "N=4,T_EB=1s": {
+        "unsync_expected_s": 8.559999999999999,
+        "scan_closed_form_s": 3.5,
+        "scan_monte_carlo_s": 3.4915749569662684
+      },
+      "N=4,T_EB=4s": {
+        "unsync_expected_s": 19.06,
+        "scan_closed_form_s": 14.0,
+        "scan_monte_carlo_s": 13.993438817704137
+      },
+      "N=4,T_EB=16s": {
+        "unsync_expected_s": 61.059999999999995,
+        "scan_closed_form_s": 56.0,
+        "scan_monte_carlo_s": 56.063865982414605
+      },
+      "N=4,T_EB=30s": {
+        "unsync_expected_s": 110.06,
+        "scan_closed_form_s": 105.0,
+        "scan_monte_carlo_s": 105.01788030956678
+      },
+      "N=16,T_EB=1s": {
+        "unsync_expected_s": 20.56,
+        "scan_closed_form_s": 15.5,
+        "scan_monte_carlo_s": 15.55358109482239
+      },
+      "N=16,T_EB=4s": {
+        "unsync_expected_s": 67.06,
+        "scan_closed_form_s": 62.0,
+        "scan_monte_carlo_s": 61.86240830286663
+      },
+      "N=16,T_EB=16s": {
+        "unsync_expected_s": 253.06,
+        "scan_closed_form_s": 248.0,
+        "scan_monte_carlo_s": 248.4557382707435
+      },
+      "N=16,T_EB=30s": {
+        "unsync_expected_s": 470.06,
+        "scan_closed_form_s": 465.0,
+        "scan_monte_carlo_s": 465.7617595865843
+      }
+    },
+    "sync_mbb_expected_s": 0.505,
+    "sync_mbb_worst_s": 1.01
+  }
+}

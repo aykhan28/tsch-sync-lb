@@ -26,3 +26,16 @@ logs/         (ignored) build, runtime and simulation logs
 - The project is fully self-contained: every external dependency is installed from scratch inside the project root (`third_party/` for Contiki-NG, `.venv/` for Python). No system-wide or pre-existing Contiki-NG installation is used.
 - Dependency versions (e.g. the Contiki-NG commit hash) will be pinned and documented in `docs/`.
 - Experiments use the Cooja UDGM (Distance Loss) radio model; every metric is reported as mean ± standard deviation over at least 3 random seeds.
+
+## Quick Start
+```bash
+# Environment (see docs/environment.md for pinned commits and tool versions)
+git clone https://github.com/contiki-ng/contiki-ng.git third_party/contiki-ng
+git -C third_party/contiki-ng checkout b6492b297e14e47917571023c278bf1c2e39e133
+git -C third_party/contiki-ng submodule update --init tools/cooja
+python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt
+
+# Analytical part A1-A4 -> docs/figures/*.png, docs/analytical_results.json
+.venv/bin/python analysis/analytical_a1_a4.py
+```
+Results and derivations: [`docs/analytical_a1_a4.md`](docs/analytical_a1_a4.md).
