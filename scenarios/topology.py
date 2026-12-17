@@ -1,20 +1,29 @@
 #!/usr/bin/env python3
-"""Single source of truth for the dual-TSCH baseline topology.
+"""Single source of truth for the dual-TSCH topology and all Cooja scenarios.
 
-Running this module regenerates scenarios/topo_dual_tsch_baseline.csc.
+Running this module regenerates every scenarios/topo_dual_tsch_<name>.csc.
 The analysis scripts import the same coordinates to draw the topology.
+
+Scenarios (identical topology, radio model and traffic):
+  baseline         unsynchronized roots, node-triggered break-before-make
+  sync_unpart      synchronized roots, SDN make-before-break, no partitioning
+  sync_part        synchronized roots, SDN make-before-break, partitioned offsets
+  dynamic_reverse  sync_part + application rates swapped at t = 800 s (1500 s)
 
 Usage: ./.venv/bin/python scenarios/topology.py
 """
 
 from __future__ import annotations
 
+import json
 import math
+import re
 from pathlib import Path
 from xml.sax.saxutils import escape
 
 HERE = Path(__file__).resolve().parent
-CSC_PATH = HERE / "topo_dual_tsch_baseline.csc"
+ROOT_DIR = HERE.parent
+CONTROLLER_JS = ROOT_DIR / "controller" / "sdn_controller.js"
 
 # UDGM: Distance Loss parameters (fixed for every experiment)
 TX_RANGE_M = 50.0
@@ -24,6 +33,7 @@ SUCCESS_RATIO_RX = 1.0
 
 SIM_DURATION_S = 1200
 MOTE_STARTUP_DELAY_US = 1_000_000
+HANDOFF_TIME_S = 450
 
 ROOT_R1 = 13
 ROOT_R2 = 14
@@ -46,7 +56,6 @@ POSITIONS: dict[int, tuple[float, float]] = {
     2: (120.0, 40.0),   # R2 hop 3, reachable only through node 4
 }
 
-# Mote type per firmware; roots first so that their IDs are created first.
 ROOTS = [ROOT_R1, ROOT_R2]
 SENSORS = sorted(i for i in POSITIONS if i not in ROOTS)
 
@@ -69,8 +78,46 @@ MOTE_INTERFACES = [
     "org.contikios.cooja.interfaces.MoteAttributes",
 ]
 
-LOG_TAGS = ["BOOT", "DATA_TX", "DATA_RX", "TELEM", "TSCH_JOINED", "TSCH_LEFT",
-            "HANDOFF_START", "HANDOFF_DONE", "REJOIN_DONE", "ROOT_START", "ROOT_STAT"]
+LOG_TAGS = ["BOOT", "DATA_TX", "DATA_RX", "TELEM", "TELEM_RX", "TSCH_JOINED", "TSCH_LEFT",
+            "HANDOFF_START", "HANDOFF_DONE", "REJOIN_DONE", "SUBTREE_SWITCH",
+            "SWITCH_SCHEDULED", "PRE_RESERVE", "UNLINK", "CTRL_FWD", "CTRL_ACK",
+            "SYNC_REPORT", "ROOT_START", "ROOT_STAT", "RATE_CHANGE"]
+
+SCENARIOS: dict[str, dict] = {
+    "baseline": {"mode": 0, "partition": 0, "reverse_s": 0, "sim_s": SIM_DURATION_S,
+                 "title": "dual TSCH baseline (unsynchronized, break-before-make)"},
+    "sync_unpart": {"mode": 1, "partition": 0, "reverse_s": 0, "sim_s": SIM_DURATION_S,
+                    "title": "synchronized SDN make-before-break, unpartitioned"},
+    "sync_part": {"mode": 1, "partition": 1, "reverse_s": 0, "sim_s": SIM_DURATION_S,
+                  "title": "synchronized SDN make-before-break, partitioned"},
+    "dynamic_reverse": {"mode": 1, "partition": 1, "reverse_s": 800, "sim_s": 1500,
+                        "title": "synchronized SDN MBB, partitioned, load reversal at 800 s"},
+}
+
+# SDN controller parameters (shared by all synchronized scenarios)
+CONTROLLER_CFG = {
+    "root_r1": ROOT_R1,
+    "root_r2": ROOT_R2,
+    "start_s": 2,              # common START of both roots (all motes booted <= 1 s)
+    "sync_period_s": 4,        # A3: re-sync / monitoring period
+    "sync_alarm_us": 550,      # A3: half of the one-sided guard (TsRxWait / 4)
+    "ctrl_start_s": HANDOFF_TIME_S - 20,  # first evaluation: switch at 450 s as in baseline
+    "pre_window_s": 20,        # SWITCH + cells sent 20 s (2000 slots, ~285 slotframes) ahead
+    "eval_s": 10,
+    "window_s": 60,
+    "j_threshold": 0.9,
+    "min_gain": 0.05,
+    "cooldown_s": 120,
+    "slot_us": 10000,
+    "cmd_gap_ms": 100,         # spacing of serial commands to one root
+    "retx_s": 4,               # command retransmission timeout (>= in-band RTT)
+    "max_tries": 6,
+    "slotframe_len": 7,
+    "partition_choffs": {"1": [0, 2], "2": [1, 3]},
+    # Border subtree roots and their candidate parent in each network
+    "candidates": [{"node": 4, "parents": {"1": 1, "2": 6}}],
+    "log_tags": LOG_TAGS,
+}
 
 
 def home_net(mote_id: int) -> int:
@@ -91,7 +138,18 @@ def links(max_range: float = TX_RANGE_M) -> list[tuple[int, int]]:
     return [(a, b) for i, a in enumerate(ids) for b in ids[i + 1:] if distance(a, b) <= max_range]
 
 
-def _mote_type(name: str, source: str, mote_ids: list[int], extra_make: str = "") -> str:
+def csc_path(name: str) -> Path:
+    return HERE / f"topo_dual_tsch_{name}.csc"
+
+
+def _defines(sc: dict) -> str:
+    d = [f"SYNC_LB_MODE={sc['mode']}", f"SYNC_LB_PARTITION={sc['partition']}"]
+    if sc["reverse_s"]:
+        d.append(f"SYNC_LB_REVERSE_TIME_S={sc['reverse_s']}")
+    return " DEFINES=" + ",".join(d)
+
+
+def _mote_type(name: str, source: str, mote_ids: list[int], extra_make: str) -> str:
     ifaces = "\n".join(f"      <moteinterface>{i}</moteinterface>" for i in MOTE_INTERFACES)
     motes = []
     for mid in mote_ids:
@@ -117,9 +175,9 @@ $(MAKE) -j$(CPUS) {source}.cooja TARGET=cooja{extra_make}</commands>
     </motetype>"""
 
 
-def _script() -> str:
+def _logger_script(sim_s: int) -> str:
     tags = "|".join(LOG_TAGS)
-    js = f"""TIMEOUT({SIM_DURATION_S * 1000}, log.testOK());
+    return f"""TIMEOUT({sim_s * 1000}, log.testOK());
 var re = /^({tags}) /;
 while(true) {{
   if(re.test(msg)) {{
@@ -127,15 +185,26 @@ while(true) {{
   }}
   YIELD();
 }}"""
-    return escape(js)
 
 
-def render_csc() -> str:
+def _controller_script(sc: dict) -> str:
+    cfg = dict(CONTROLLER_CFG, partition=sc["partition"], sim_end_ms=sc["sim_s"] * 1000)
+    body = CONTROLLER_JS.read_text().replace("@SIM_END_MS@", str(sc["sim_s"] * 1000))
+    # Cooja's ScriptParser strips /* */ comments with a recursive regex that
+    # overflows the Java stack on long comments: strip them here instead.
+    body = re.sub(r"/\*.*?\*/", "", body, flags=re.S)
+    return f"var CFG = {json.dumps(cfg)};\n{body}"
+
+
+def render_csc(name: str) -> str:
+    sc = SCENARIOS[name]
+    extra = _defines(sc)
+    script = _logger_script(sc["sim_s"]) if sc["mode"] == 0 else _controller_script(sc)
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <!-- Generated by scenarios/topology.py - do not edit by hand. -->
 <simconf version="2022112801">
   <simulation>
-    <title>tsch-sync-lb dual TSCH baseline (break-before-make)</title>
+    <title>tsch-sync-lb {escape(sc['title'])}</title>
     <randomseed>1</randomseed>
     <motedelay_us>{MOTE_STARTUP_DELAY_US}</motedelay_us>
     <radiomedium>
@@ -148,13 +217,13 @@ def render_csc() -> str:
     <events>
       <logoutput>40000</logoutput>
     </events>
-{_mote_type("tsch-sync-lb root (R1/R2)", "tsch-root", ROOTS)}
-{_mote_type("tsch-sync-lb sensor", "tsch-node", SENSORS)}
+{_mote_type("tsch-sync-lb root (R1/R2)", "tsch-root", ROOTS, extra)}
+{_mote_type("tsch-sync-lb sensor", "tsch-node", SENSORS, extra)}
   </simulation>
   <plugin>
     org.contikios.cooja.plugins.ScriptRunner
     <plugin_config>
-      <script>{_script()}</script>
+      <script>{escape(script)}</script>
       <active>true</active>
     </plugin_config>
     <bounds x="0" y="0" height="700" width="600" />
@@ -164,9 +233,10 @@ def render_csc() -> str:
 
 
 def main() -> None:
-    CSC_PATH.write_text(render_csc())
-    print(f"wrote {CSC_PATH.relative_to(HERE.parent)}: {len(POSITIONS)} motes, "
-          f"{len(links())} TX links (<= {TX_RANGE_M:g} m)")
+    for name in SCENARIOS:
+        csc_path(name).write_text(render_csc(name))
+        print(f"wrote {csc_path(name).relative_to(ROOT_DIR)}")
+    print(f"{len(POSITIONS)} motes, {len(links())} TX links (<= {TX_RANGE_M:g} m)")
     for a, b in links():
         cross = home_net(a) != home_net(b)
         print(f"  {a:>2} - {b:>2}  {distance(a, b):5.1f} m{'  (cross-network)' if cross else ''}")

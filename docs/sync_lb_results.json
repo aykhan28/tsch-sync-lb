@@ -1,0 +1,1690 @@
+{
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "aggregate": {
+  "baseline": {
+   "outage_node4_ms": {
+    "mean": 35260.949333333294,
+    "std": 8778.348496917482,
+    "n": 3
+   },
+   "outage_node2_ms": {
+    "mean": 68720.94933333331,
+    "std": 13864.089307752365,
+    "n": 3
+   },
+   "rejoin_node4_ms": {
+    "mean": 34966.666666666635,
+    "std": 8648.244523215868,
+    "n": 3
+   },
+   "rejoin_node2_ms": {
+    "mean": 68257.99999999996,
+    "std": 13984.907436232792,
+    "n": 3
+   },
+   "lost_node4": {
+    "mean": 4.0,
+    "std": 1.0,
+    "n": 3
+   },
+   "lost_node2": {
+    "mean": 6.333333333333333,
+    "std": 1.5275252316519465,
+    "n": 3
+   },
+   "lost_total": {
+    "mean": 10.333333333333334,
+    "std": 1.1547005383792517,
+    "n": 3
+   },
+   "load_R1_pre": {
+    "mean": 0.20000000000000004,
+    "std": 3.3993498887762956e-17,
+    "n": 3
+   },
+   "load_R2_pre": {
+    "mean": 0.6022222222222222,
+    "std": 0.00384900179459753,
+    "n": 3
+   },
+   "load_R1_post": {
+    "mean": 0.4000000000000001,
+    "std": 6.798699777552591e-17,
+    "n": 3
+   },
+   "load_R2_post": {
+    "mean": 0.4000000000000001,
+    "std": 6.798699777552591e-17,
+    "n": 3
+   },
+   "jain_pre": {
+    "mean": 0.7991177431652327,
+    "std": 0.0015281136631422794,
+    "n": 3
+   },
+   "jain_post": {
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 3
+   },
+   "pdr_pct": {
+    "mean": 98.51957975167143,
+    "std": 0.16542987655863425,
+    "n": 3
+   },
+   "latency_ms": {
+    "mean": 237.35746259548227,
+    "std": 29.77292072787666,
+    "n": 3
+   },
+   "latency_p95_ms": {
+    "mean": 820.9603999999899,
+    "std": 47.654869993315266,
+    "n": 3
+   },
+   "radio_dc_pct": {
+    "mean": 4.300305555555556,
+    "std": 0.1297831732849109,
+    "n": 3
+   },
+   "cell_util_pct": {
+    "mean": 1.0934309266777873,
+    "std": 0.049326582851641154,
+    "n": 3
+   },
+   "q_occ_mean": {
+    "mean": 0.022222222222222223,
+    "std": 0.010015420209622193,
+    "n": 3
+   },
+   "formation_s": {
+    "mean": 94.323616,
+    "std": 8.724794037683637,
+    "n": 3
+   },
+   "root_start_offset_ms": {
+    "mean": 3078.6666666666665,
+    "std": 393.99534684223534,
+    "n": 3
+   },
+   "sync_diff_abs_max_us": {
+    "mean": null,
+    "std": null,
+    "n": 0
+   },
+   "sync_diff_abs_mean_us": {
+    "mean": null,
+    "std": null,
+    "n": 0
+   },
+   "sdn_msgs_per_min": {
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 3
+   },
+   "sdn_ctrl_msgs_per_min": {
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 3
+   },
+   "sdn_telem_msgs_per_min": {
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 3
+   }
+  },
+  "sync_unpart": {
+   "outage_node4_ms": {
+    "mean": 952.9493333333411,
+    "std": 40.41451884326987,
+    "n": 3
+   },
+   "outage_node2_ms": {
+    "mean": 1466.2826666666813,
+    "std": 690.6036007242592,
+    "n": 3
+   },
+   "rejoin_node4_ms": {
+    "mean": 792.00000000003,
+    "std": 0.0,
+    "n": 3
+   },
+   "rejoin_node2_ms": {
+    "mean": 1228.6666666666786,
+    "std": 704.3673284113592,
+    "n": 3
+   },
+   "lost_node4": {
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 3
+   },
+   "lost_node2": {
+    "mean": 0.3333333333333333,
+    "std": 0.5773502691896258,
+    "n": 3
+   },
+   "lost_total": {
+    "mean": 0.3333333333333333,
+    "std": 0.5773502691896258,
+    "n": 3
+   },
+   "load_R1_pre": {
+    "mean": 0.20000000000000004,
+    "std": 3.3993498887762956e-17,
+    "n": 3
+   },
+   "load_R2_pre": {
+    "mean": 0.5955555555555555,
+    "std": 0.007698003589194996,
+    "n": 3
+   },
+   "load_R1_post": {
+    "mean": 0.4000000000000001,
+    "std": 6.798699777552591e-17,
+    "n": 3
+   },
+   "load_R2_post": {
+    "mean": 0.4000000000000001,
+    "std": 6.798699777552591e-17,
+    "n": 3
+   },
+   "jain_pre": {
+    "mean": 0.80180472003702,
+    "std": 0.0031258667975558384,
+    "n": 3
+   },
+   "jain_post": {
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 3
+   },
+   "pdr_pct": {
+    "mean": 99.95224450811844,
+    "std": 0.08271493827931303,
+    "n": 3
+   },
+   "latency_ms": {
+    "mean": 245.9058089067723,
+    "std": 182.01084999832793,
+    "n": 3
+   },
+   "latency_p95_ms": {
+    "mean": 504.8810666666673,
+    "std": 244.8892318643006,
+    "n": 3
+   },
+   "radio_dc_pct": {
+    "mean": 5.549462962962963,
+    "std": 0.002070205552307492,
+    "n": 3
+   },
+   "cell_util_pct": {
+    "mean": 1.3123884367397538,
+    "std": 0.1357668625689965,
+    "n": 3
+   },
+   "q_occ_mean": {
+    "mean": 0.11296296296296297,
+    "std": 0.05835537502440271,
+    "n": 3
+   },
+   "formation_s": {
+    "mean": 134.90328266666666,
+    "std": 19.48478648416074,
+    "n": 3
+   },
+   "root_start_offset_ms": {
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 3
+   },
+   "sync_diff_abs_max_us": {
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 3
+   },
+   "sync_diff_abs_mean_us": {
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 3
+   },
+   "sdn_msgs_per_min": {
+    "mean": 24.97574066439903,
+    "std": 0.40765428219541655,
+    "n": 3
+   },
+   "sdn_ctrl_msgs_per_min": {
+    "mean": 2.1703493326318175,
+    "std": 0.37921381565622647,
+    "n": 3
+   },
+   "sdn_telem_msgs_per_min": {
+    "mean": 22.80539133176721,
+    "std": 0.02872704205862969,
+    "n": 3
+   }
+  },
+  "sync_part": {
+   "outage_node4_ms": {
+    "mean": 859.6160000000168,
+    "std": 185.20259177450328,
+    "n": 3
+   },
+   "outage_node2_ms": {
+    "mean": 976.2826666666911,
+    "std": 176.16280348966,
+    "n": 3
+   },
+   "rejoin_node4_ms": {
+    "mean": 698.6666666666869,
+    "std": 161.65807537311227,
+    "n": 3
+   },
+   "rejoin_node2_ms": {
+    "mean": 728.6666666666785,
+    "std": 161.65807537307947,
+    "n": 3
+   },
+   "lost_node4": {
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 3
+   },
+   "lost_node2": {
+    "mean": 0.3333333333333333,
+    "std": 0.5773502691896258,
+    "n": 3
+   },
+   "lost_total": {
+    "mean": 0.3333333333333333,
+    "std": 0.5773502691896258,
+    "n": 3
+   },
+   "load_R1_pre": {
+    "mean": 0.20000000000000004,
+    "std": 3.3993498887762956e-17,
+    "n": 3
+   },
+   "load_R2_pre": {
+    "mean": 0.6044444444444445,
+    "std": 0.007698003589194996,
+    "n": 3
+   },
+   "load_R1_post": {
+    "mean": 0.4000000000000001,
+    "std": 6.798699777552591e-17,
+    "n": 3
+   },
+   "load_R2_post": {
+    "mean": 0.4000000000000001,
+    "std": 6.798699777552591e-17,
+    "n": 3
+   },
+   "jain_pre": {
+    "mean": 0.7982486117043998,
+    "std": 0.0030334935117611564,
+    "n": 3
+   },
+   "jain_post": {
+    "mean": 1.0,
+    "std": 0.0,
+    "n": 3
+   },
+   "pdr_pct": {
+    "mean": 99.95224450811844,
+    "std": 0.08271493827931303,
+    "n": 3
+   },
+   "latency_ms": {
+    "mean": 154.73888545944308,
+    "std": 47.91658395228784,
+    "n": 3
+   },
+   "latency_p95_ms": {
+    "mean": 442.5707333333499,
+    "std": 213.70070423566608,
+    "n": 3
+   },
+   "radio_dc_pct": {
+    "mean": 5.590611111111111,
+    "std": 0.0011758894715844126,
+    "n": 3
+   },
+   "cell_util_pct": {
+    "mean": 1.2537741699504394,
+    "std": 0.08274573832168979,
+    "n": 3
+   },
+   "q_occ_mean": {
+    "mean": 0.08333333333333333,
+    "std": 0.026498311150470716,
+    "n": 3
+   },
+   "formation_s": {
+    "mean": 133.19994933333334,
+    "std": 14.02292139082771,
+    "n": 3
+   },
+   "root_start_offset_ms": {
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 3
+   },
+   "sync_diff_abs_max_us": {
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 3
+   },
+   "sync_diff_abs_mean_us": {
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 3
+   },
+   "sdn_msgs_per_min": {
+    "mean": 24.62514798188904,
+    "std": 0.37588970535740934,
+    "n": 3
+   },
+   "sdn_ctrl_msgs_per_min": {
+    "mean": 1.8531469556707405,
+    "std": 0.32842785636280986,
+    "n": 3
+   },
+   "sdn_telem_msgs_per_min": {
+    "mean": 22.772001026218295,
+    "std": 0.05757613248059674,
+    "n": 3
+   }
+  },
+  "dynamic_reverse": {
+   "outage_node4_ms": {
+    "mean": 859.6160000000168,
+    "std": 185.20259177450328,
+    "n": 3
+   },
+   "outage_node2_ms": {
+    "mean": 976.2826666666911,
+    "std": 176.16280348966,
+    "n": 3
+   },
+   "rejoin_node4_ms": {
+    "mean": 698.6666666666869,
+    "std": 161.65807537311227,
+    "n": 3
+   },
+   "rejoin_node2_ms": {
+    "mean": 728.6666666666785,
+    "std": 161.65807537307947,
+    "n": 3
+   },
+   "lost_node4": {
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 3
+   },
+   "lost_node2": {
+    "mean": 0.3333333333333333,
+    "std": 0.5773502691896258,
+    "n": 3
+   },
+   "lost_total": {
+    "mean": 0.3333333333333333,
+    "std": 0.5773502691896258,
+    "n": 3
+   },
+   "load_R1_pre": {
+    "mean": 0.20000000000000004,
+    "std": 3.3993498887762956e-17,
+    "n": 3
+   },
+   "load_R2_pre": {
+    "mean": 0.6044444444444445,
+    "std": 0.007698003589194996,
+    "n": 3
+   },
+   "load_R1_post": {
+    "mean": 0.4033333333333333,
+    "std": 0.007637626158259717,
+    "n": 3
+   },
+   "load_R2_post": {
+    "mean": 0.4000000000000001,
+    "std": 6.798699777552591e-17,
+    "n": 3
+   },
+   "jain_pre": {
+    "mean": 0.7982486117043998,
+    "std": 0.0030334935117611564,
+    "n": 3
+   },
+   "jain_post": {
+    "mean": 0.9999231587779062,
+    "std": 6.543120265301094e-05,
+    "n": 3
+   },
+   "pdr_pct": {
+    "mean": 99.92922859164896,
+    "std": 0.12257967498718116,
+    "n": 3
+   },
+   "latency_ms": {
+    "mean": 222.02521725139619,
+    "std": 57.89919997226593,
+    "n": 3
+   },
+   "latency_p95_ms": {
+    "mean": 852.1515999999796,
+    "std": 359.17012802011084,
+    "n": 3
+   },
+   "radio_dc_pct": {
+    "mean": 5.130222222222222,
+    "std": 0.0058625138197732195,
+    "n": 3
+   },
+   "cell_util_pct": {
+    "mean": 1.4833460002217738,
+    "std": 0.07053108575255064,
+    "n": 3
+   },
+   "q_occ_mean": {
+    "mean": 0.11388888888888889,
+    "std": 0.009845449221359603,
+    "n": 3
+   },
+   "formation_s": {
+    "mean": 133.19994933333334,
+    "std": 14.02292139082771,
+    "n": 3
+   },
+   "root_start_offset_ms": {
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 3
+   },
+   "sync_diff_abs_max_us": {
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 3
+   },
+   "sync_diff_abs_mean_us": {
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 3
+   },
+   "sdn_msgs_per_min": {
+    "mean": 26.07542204328971,
+    "std": 0.3820943226403757,
+    "n": 3
+   },
+   "sdn_ctrl_msgs_per_min": {
+    "mean": 3.057487065775096,
+    "std": 0.3453374258543303,
+    "n": 3
+   },
+   "sdn_telem_msgs_per_min": {
+    "mean": 23.017934977514614,
+    "std": 0.046043096514222046,
+    "n": 3
+   },
+   "rev_outage_node4_ms": {
+    "mean": 846.2826666666388,
+    "std": 181.4754345175785,
+    "n": 3
+   },
+   "rev_outage_node2_ms": {
+    "mean": 1149.6159999999236,
+    "std": 199.24858845172838,
+    "n": 3
+   },
+   "rev_rejoin_node4_ms": {
+    "mean": 725.3333333333103,
+    "std": 158.85003409930374,
+    "n": 3
+   },
+   "rev_rejoin_node2_ms": {
+    "mean": 995.3333333332921,
+    "std": 158.85003409930374,
+    "n": 3
+   },
+   "rev_lost_node4": {
+    "mean": 0.3333333333333333,
+    "std": 0.5773502691896258,
+    "n": 3
+   },
+   "rev_lost_node2": {
+    "mean": 0.0,
+    "std": 0.0,
+    "n": 3
+   },
+   "rev_lost_total": {
+    "mean": 0.3333333333333333,
+    "std": 0.5773502691896258,
+    "n": 3
+   },
+   "reverse_decision_delay_s": {
+    "mean": 56.70033333333337,
+    "std": 5.787103276539431,
+    "n": 3
+   },
+   "jain_after_rate_change": {
+    "mean": 0.6970670750596665,
+    "std": 0.0003839076622751543,
+    "n": 3
+   },
+   "jain_post_reverse": {
+    "mean": 0.8009959321082901,
+    "std": 0.001725005012447537,
+    "n": 3
+   },
+   "load_R1_post_reverse": {
+    "mean": 0.6,
+    "std": 0.0,
+    "n": 3
+   },
+   "load_R2_post_reverse": {
+    "mean": 0.20083333333333334,
+    "std": 0.0014433756729740656,
+    "n": 3
+   }
+  }
+ },
+ "per_seed": {
+  "baseline": {
+   "1": {
+    "formation_s": 87.088616,
+    "root_start_offset_ms": 3394.0,
+    "handoffs": [
+     {
+      "time_s": 450.814,
+      "from": 2,
+      "to": 1,
+      "target_asn": null,
+      "4": {
+       "outage_ms": 43520.61599999996,
+       "rejoin_ms": 43039.99999999996,
+       "lost_packets": 5,
+       "delivered_to_new_root": true
+      },
+      "2": {
+       "outage_ms": 64730.615999999995,
+       "rejoin_ms": 64033.999999999935,
+       "lost_packets": 6,
+       "delivered_to_new_root": true
+      }
+     }
+    ],
+    "load_pre_pkt_s": {
+     "1": 0.2,
+     "2": 0.6
+    },
+    "load_post_pkt_s": {
+     "1": 0.4,
+     "2": 0.4
+    },
+    "jain_pre": 0.8000000000000002,
+    "jain_post": 1.0,
+    "pdr_pct": 98.42406876790831,
+    "packets_generated": 698,
+    "packets_received": 687,
+    "latency_ms_mean": 211.678800582252,
+    "latency_ms_p95": 840.6491999999503,
+    "radio_dc_pct_mean": 4.302888888888889,
+    "cell_util_pct_mean": 1.0445224719101125,
+    "q_occ_mean": 0.019444444444444445,
+    "sync_samples": 0,
+    "sync_diff_abs_max_us": null,
+    "sync_diff_abs_mean_us": null,
+    "sync_asn_mismatch": 0,
+    "sync_alarms": 0,
+    "sdn_msgs_per_min": 0.0,
+    "sdn_ctrl_msgs_per_min": 0.0,
+    "sdn_telem_msgs_per_min": 0.0,
+    "sixp_msgs_per_min": 0.0,
+    "eb_msgs_per_min_config": 210.0,
+    "decisions": [],
+    "pre_reserve_cells": 0,
+    "pre_reserve_installed": 0,
+    "ctrl_giveups": 0,
+    "pre_reserve_fail": 0,
+    "cells_missing": 0,
+    "switch_late": 0,
+    "checks": {
+     "formed_before_warmup": true,
+     "handoff_started": true,
+     "node4_delivered_new_root": true,
+     "node2_delivered_new_root": true
+    },
+    "verified": true
+   },
+   "2": {
+    "formation_s": 104.012616,
+    "root_start_offset_ms": 3205.0,
+    "handoffs": [
+     {
+      "time_s": 450.413,
+      "from": 2,
+      "to": 1,
+      "target_asn": null,
+      "4": {
+       "outage_ms": 36219.61599999997,
+       "rejoin_ms": 36019.999999999985,
+       "lost_packets": 4,
+       "delivered_to_new_root": true
+      },
+      "2": {
+       "outage_ms": 57289.615999999965,
+       "rejoin_ms": 56872.000000000015,
+       "lost_packets": 5,
+       "delivered_to_new_root": true
+      }
+     }
+    ],
+    "load_pre_pkt_s": {
+     "1": 0.2,
+     "2": 0.6
+    },
+    "load_post_pkt_s": {
+     "1": 0.4,
+     "2": 0.4
+    },
+    "jain_pre": 0.8000000000000002,
+    "jain_post": 1.0,
+    "pdr_pct": 98.71060171919771,
+    "packets_generated": 698,
+    "packets_received": 689,
+    "latency_ms_mean": 230.40079535557956,
+    "latency_ms_p95": 766.6159999999991,
+    "radio_dc_pct_mean": 4.16925,
+    "cell_util_pct_mean": 1.0926050420168065,
+    "q_occ_mean": 0.03333333333333333,
+    "sync_samples": 0,
+    "sync_diff_abs_max_us": null,
+    "sync_diff_abs_mean_us": null,
+    "sync_asn_mismatch": 0,
+    "sync_alarms": 0,
+    "sdn_msgs_per_min": 0.0,
+    "sdn_ctrl_msgs_per_min": 0.0,
+    "sdn_telem_msgs_per_min": 0.0,
+    "sixp_msgs_per_min": 0.0,
+    "eb_msgs_per_min_config": 210.0,
+    "decisions": [],
+    "pre_reserve_cells": 0,
+    "pre_reserve_installed": 0,
+    "ctrl_giveups": 0,
+    "pre_reserve_fail": 0,
+    "cells_missing": 0,
+    "switch_late": 0,
+    "checks": {
+     "formed_before_warmup": true,
+     "handoff_started": true,
+     "node4_delivered_new_root": true,
+     "node2_delivered_new_root": true
+    },
+    "verified": true
+   },
+   "3": {
+    "formation_s": 91.869616,
+    "root_start_offset_ms": 2637.0,
+    "handoffs": [
+     {
+      "time_s": 450.547,
+      "from": 2,
+      "to": 1,
+      "target_asn": null,
+      "4": {
+       "outage_ms": 26042.61599999995,
+       "rejoin_ms": 25839.999999999975,
+       "lost_packets": 3,
+       "delivered_to_new_root": true
+      },
+      "2": {
+       "outage_ms": 84142.61599999998,
+       "rejoin_ms": 83867.99999999994,
+       "lost_packets": 8,
+       "delivered_to_new_root": true
+      }
+     }
+    ],
+    "load_pre_pkt_s": {
+     "1": 0.2,
+     "2": 0.6066666666666667
+    },
+    "load_post_pkt_s": {
+     "1": 0.4,
+     "2": 0.4
+    },
+    "jain_pre": 0.7973532294956975,
+    "jain_post": 1.0,
+    "pdr_pct": 98.42406876790831,
+    "packets_generated": 698,
+    "packets_received": 687,
+    "latency_ms_mean": 269.99279184861535,
+    "latency_ms_p95": 855.6160000000204,
+    "radio_dc_pct_mean": 4.4287777777777775,
+    "cell_util_pct_mean": 1.1431652661064426,
+    "q_occ_mean": 0.013888888888888888,
+    "sync_samples": 0,
+    "sync_diff_abs_max_us": null,
+    "sync_diff_abs_mean_us": null,
+    "sync_asn_mismatch": 0,
+    "sync_alarms": 0,
+    "sdn_msgs_per_min": 0.0,
+    "sdn_ctrl_msgs_per_min": 0.0,
+    "sdn_telem_msgs_per_min": 0.0,
+    "sixp_msgs_per_min": 0.0,
+    "eb_msgs_per_min_config": 210.0,
+    "decisions": [],
+    "pre_reserve_cells": 0,
+    "pre_reserve_installed": 0,
+    "ctrl_giveups": 0,
+    "pre_reserve_fail": 0,
+    "cells_missing": 0,
+    "switch_late": 0,
+    "checks": {
+     "formed_before_warmup": true,
+     "handoff_started": true,
+     "node4_delivered_new_root": true,
+     "node2_delivered_new_root": true
+    },
+    "verified": true
+   }
+  },
+  "sync_unpart": {
+   "1": {
+    "formation_s": 157.050616,
+    "root_start_offset_ms": 0.0,
+    "handoffs": [
+     {
+      "time_s": 450.061,
+      "from": 2,
+      "to": 1,
+      "target_asn": 44800,
+      "4": {
+       "outage_ms": 929.61600000001,
+       "rejoin_ms": 792.00000000003,
+       "lost_packets": 0,
+       "delivered_to_new_root": true
+      },
+      "2": {
+       "outage_ms": 999.6160000000032,
+       "rejoin_ms": 822.0000000000027,
+       "lost_packets": 0,
+       "delivered_to_new_root": true
+      }
+     }
+    ],
+    "load_pre_pkt_s": {
+     "1": 0.2,
+     "2": 0.6
+    },
+    "load_post_pkt_s": {
+     "1": 0.4,
+     "2": 0.4
+    },
+    "jain_pre": 0.8000000000000002,
+    "jain_post": 1.0,
+    "pdr_pct": 100.0,
+    "packets_generated": 698,
+    "packets_received": 698,
+    "latency_ms_mean": 121.22097994268904,
+    "latency_ms_p95": 311.77280000002537,
+    "radio_dc_pct_mean": 5.549944444444445,
+    "cell_util_pct_mean": 1.1714763231197771,
+    "q_occ_mean": 0.05555555555555555,
+    "sync_samples": 299,
+    "sync_diff_abs_max_us": 0.0,
+    "sync_diff_abs_mean_us": 0.0,
+    "sync_asn_mismatch": 27,
+    "sync_alarms": 0,
+    "sdn_msgs_per_min": 24.692491662736295,
+    "sdn_ctrl_msgs_per_min": 1.9032752194401201,
+    "sdn_telem_msgs_per_min": 22.789216443296173,
+    "sixp_msgs_per_min": 0.0,
+    "eb_msgs_per_min_config": 210.0,
+    "decisions": [
+     {
+      "t_ms": "430065",
+      "j": "0.8",
+      "pred_j": "1",
+      "moved_load": "0.2",
+      "move": "4",
+      "subtree": "4,2",
+      "from": "R2",
+      "to": "R1",
+      "parent": "1",
+      "target_asn": "44800",
+      "pre_window_ms": "20000"
+     }
+    ],
+    "pre_reserve_cells": 6,
+    "pre_reserve_installed": 18,
+    "ctrl_giveups": 0,
+    "pre_reserve_fail": 0,
+    "cells_missing": 0,
+    "switch_late": 0,
+    "checks": {
+     "formed_before_warmup": true,
+     "handoff_started": true,
+     "node4_delivered_new_root": true,
+     "node2_delivered_new_root": true,
+     "sync_samples": true,
+     "no_sync_alarm": true,
+     "cells_reserved": true,
+     "cells_installed_both_ends": true,
+     "switch_at_target_asn": true
+    },
+    "verified": true
+   },
+   "2": {
+    "formation_s": 120.397616,
+    "root_start_offset_ms": 0.0,
+    "handoffs": [
+     {
+      "time_s": 450.018,
+      "from": 2,
+      "to": 1,
+      "target_asn": 44800,
+      "4": {
+       "outage_ms": 999.6160000000032,
+       "rejoin_ms": 792.00000000003,
+       "lost_packets": 0,
+       "delivered_to_new_root": true
+      },
+      "2": {
+       "outage_ms": 1139.6160000000464,
+       "rejoin_ms": 822.0000000000027,
+       "lost_packets": 1,
+       "delivered_to_new_root": true
+      }
+     }
+    ],
+    "load_pre_pkt_s": {
+     "1": 0.2,
+     "2": 0.6
+    },
+    "load_post_pkt_s": {
+     "1": 0.4,
+     "2": 0.4
+    },
+    "jain_pre": 0.8000000000000002,
+    "jain_post": 1.0,
+    "pdr_pct": 99.8567335243553,
+    "packets_generated": 698,
+    "packets_received": 697,
+    "latency_ms_mean": 161.72785078909047,
+    "latency_ms_p95": 422.5423999999855,
+    "radio_dc_pct_mean": 5.547194444444445,
+    "cell_util_pct_mean": 1.3233426183844013,
+    "q_occ_mean": 0.1111111111111111,
+    "sync_samples": 299,
+    "sync_diff_abs_max_us": 0.0,
+    "sync_diff_abs_mean_us": 0.0,
+    "sync_asn_mismatch": 27,
+    "sync_alarms": 0,
+    "sdn_msgs_per_min": 24.79177413942493,
+    "sdn_ctrl_msgs_per_min": 2.0033756880343376,
+    "sdn_telem_msgs_per_min": 22.78839845139059,
+    "sixp_msgs_per_min": 0.0,
+    "eb_msgs_per_min_config": 210.0,
+    "decisions": [
+     {
+      "t_ms": "430022",
+      "j": "0.8",
+      "pred_j": "1",
+      "moved_load": "0.2",
+      "move": "4",
+      "subtree": "4,2",
+      "from": "R2",
+      "to": "R1",
+      "parent": "1",
+      "target_asn": "44800",
+      "pre_window_ms": "20000"
+     }
+    ],
+    "pre_reserve_cells": 6,
+    "pre_reserve_installed": 19,
+    "ctrl_giveups": 0,
+    "pre_reserve_fail": 0,
+    "cells_missing": 0,
+    "switch_late": 0,
+    "checks": {
+     "formed_before_warmup": true,
+     "handoff_started": true,
+     "node4_delivered_new_root": true,
+     "node2_delivered_new_root": true,
+     "sync_samples": true,
+     "no_sync_alarm": true,
+     "cells_reserved": true,
+     "cells_installed_both_ends": true,
+     "switch_at_target_asn": true
+    },
+    "verified": true
+   },
+   "3": {
+    "formation_s": 127.261616,
+    "root_start_offset_ms": 0.0,
+    "handoffs": [
+     {
+      "time_s": 450.022,
+      "from": 2,
+      "to": 1,
+      "target_asn": 44800,
+      "4": {
+       "outage_ms": 929.61600000001,
+       "rejoin_ms": 792.00000000003,
+       "lost_packets": 0,
+       "delivered_to_new_root": true
+      },
+      "2": {
+       "outage_ms": 2259.615999999994,
+       "rejoin_ms": 2042.00000000003,
+       "lost_packets": 0,
+       "delivered_to_new_root": true
+      }
+     }
+    ],
+    "load_pre_pkt_s": {
+     "1": 0.2,
+     "2": 0.5866666666666667
+    },
+    "load_post_pkt_s": {
+     "1": 0.4,
+     "2": 0.4
+    },
+    "jain_pre": 0.8054141601110595,
+    "jain_post": 1.0,
+    "pdr_pct": 100.0,
+    "packets_generated": 698,
+    "packets_received": 698,
+    "latency_ms_mean": 454.7685959885374,
+    "latency_ms_p95": 780.3279999999911,
+    "radio_dc_pct_mean": 5.55125,
+    "cell_util_pct_mean": 1.4423463687150835,
+    "q_occ_mean": 0.17222222222222222,
+    "sync_samples": 299,
+    "sync_diff_abs_max_us": 0.0,
+    "sync_diff_abs_mean_us": 0.0,
+    "sync_asn_mismatch": 27,
+    "sync_alarms": 0,
+    "sdn_msgs_per_min": 25.44295619103587,
+    "sdn_ctrl_msgs_per_min": 2.6043970904209943,
+    "sdn_telem_msgs_per_min": 22.838559100614873,
+    "sixp_msgs_per_min": 0.0,
+    "eb_msgs_per_min_config": 210.0,
+    "decisions": [
+     {
+      "t_ms": "430026",
+      "j": "0.8",
+      "pred_j": "1",
+      "moved_load": "0.2",
+      "move": "4",
+      "subtree": "4,2",
+      "from": "R2",
+      "to": "R1",
+      "parent": "1",
+      "target_asn": "44800",
+      "pre_window_ms": "20000"
+     }
+    ],
+    "pre_reserve_cells": 6,
+    "pre_reserve_installed": 17,
+    "ctrl_giveups": 1,
+    "pre_reserve_fail": 0,
+    "cells_missing": 0,
+    "switch_late": 0,
+    "checks": {
+     "formed_before_warmup": true,
+     "handoff_started": true,
+     "node4_delivered_new_root": true,
+     "node2_delivered_new_root": true,
+     "sync_samples": true,
+     "no_sync_alarm": true,
+     "cells_reserved": true,
+     "cells_installed_both_ends": true,
+     "switch_at_target_asn": true
+    },
+    "verified": true
+   }
+  },
+  "sync_part": {
+   "1": {
+    "formation_s": 147.040616,
+    "root_start_offset_ms": 0.0,
+    "handoffs": [
+     {
+      "time_s": 450.061,
+      "from": 2,
+      "to": 1,
+      "target_asn": 44800,
+      "4": {
+       "outage_ms": 649.6160000000373,
+       "rejoin_ms": 512.0000000000005,
+       "lost_packets": 0,
+       "delivered_to_new_root": true
+      },
+      "2": {
+       "outage_ms": 789.6160000000236,
+       "rejoin_ms": 542.00000000003,
+       "lost_packets": 0,
+       "delivered_to_new_root": true
+      }
+     }
+    ],
+    "load_pre_pkt_s": {
+     "1": 0.2,
+     "2": 0.6
+    },
+    "load_post_pkt_s": {
+     "1": 0.4,
+     "2": 0.4
+    },
+    "jain_pre": 0.8000000000000002,
+    "jain_post": 1.0,
+    "pdr_pct": 100.0,
+    "packets_generated": 698,
+    "packets_received": 698,
+    "latency_ms_mean": 134.15903151862125,
+    "latency_ms_p95": 321.3780000000268,
+    "radio_dc_pct_mean": 5.5915,
+    "cell_util_pct_mean": 1.1758055555555555,
+    "q_occ_mean": 0.05555555555555555,
+    "sync_samples": 299,
+    "sync_diff_abs_max_us": 0.0,
+    "sync_diff_abs_mean_us": 0.0,
+    "sync_asn_mismatch": 27,
+    "sync_alarms": 0,
+    "sdn_msgs_per_min": 24.64240547275103,
+    "sdn_ctrl_msgs_per_min": 1.9032752194401201,
+    "sdn_telem_msgs_per_min": 22.739130253310908,
+    "sixp_msgs_per_min": 0.0,
+    "eb_msgs_per_min_config": 210.0,
+    "decisions": [
+     {
+      "t_ms": "430065",
+      "j": "0.8",
+      "pred_j": "1",
+      "moved_load": "0.2",
+      "move": "4",
+      "subtree": "4,2",
+      "from": "R2",
+      "to": "R1",
+      "parent": "1",
+      "target_asn": "44800",
+      "pre_window_ms": "20000"
+     }
+    ],
+    "pre_reserve_cells": 6,
+    "pre_reserve_installed": 19,
+    "ctrl_giveups": 0,
+    "pre_reserve_fail": 0,
+    "cells_missing": 0,
+    "switch_late": 0,
+    "checks": {
+     "formed_before_warmup": true,
+     "handoff_started": true,
+     "node4_delivered_new_root": true,
+     "node2_delivered_new_root": true,
+     "sync_samples": true,
+     "no_sync_alarm": true,
+     "cells_reserved": true,
+     "cells_installed_both_ends": true,
+     "switch_at_target_asn": true
+    },
+    "verified": true
+   },
+   "2": {
+    "formation_s": 133.557616,
+    "root_start_offset_ms": 0.0,
+    "handoffs": [
+     {
+      "time_s": 450.018,
+      "from": 2,
+      "to": 1,
+      "target_asn": 44800,
+      "4": {
+       "outage_ms": 999.6160000000032,
+       "rejoin_ms": 792.00000000003,
+       "lost_packets": 0,
+       "delivered_to_new_root": true
+      },
+      "2": {
+       "outage_ms": 1139.6160000000464,
+       "rejoin_ms": 822.0000000000027,
+       "lost_packets": 1,
+       "delivered_to_new_root": true
+      }
+     }
+    ],
+    "load_pre_pkt_s": {
+     "1": 0.2,
+     "2": 0.6
+    },
+    "load_post_pkt_s": {
+     "1": 0.4,
+     "2": 0.4
+    },
+    "jain_pre": 0.8000000000000002,
+    "jain_post": 1.0,
+    "pdr_pct": 99.8567335243553,
+    "packets_generated": 698,
+    "packets_received": 697,
+    "latency_ms_mean": 120.55015208033946,
+    "latency_ms_p95": 317.0159999999895,
+    "radio_dc_pct_mean": 5.589277777777777,
+    "cell_util_pct_mean": 1.2449303621169916,
+    "q_occ_mean": 0.10833333333333334,
+    "sync_samples": 299,
+    "sync_diff_abs_max_us": 0.0,
+    "sync_diff_abs_mean_us": 0.0,
+    "sync_asn_mismatch": 27,
+    "sync_alarms": 0,
+    "sdn_msgs_per_min": 24.992111708228364,
+    "sdn_ctrl_msgs_per_min": 2.153628864636913,
+    "sdn_telem_msgs_per_min": 22.83848284359145,
+    "sixp_msgs_per_min": 0.0,
+    "eb_msgs_per_min_config": 210.0,
+    "decisions": [
+     {
+      "t_ms": "430022",
+      "j": "0.8",
+      "pred_j": "1",
+      "moved_load": "0.2",
+      "move": "4",
+      "subtree": "4,2",
+      "from": "R2",
+      "to": "R1",
+      "parent": "1",
+      "target_asn": "44800",
+      "pre_window_ms": "20000"
+     }
+    ],
+    "pre_reserve_cells": 6,
+    "pre_reserve_installed": 21,
+    "ctrl_giveups": 0,
+    "pre_reserve_fail": 0,
+    "cells_missing": 0,
+    "switch_late": 0,
+    "checks": {
+     "formed_before_warmup": true,
+     "handoff_started": true,
+     "node4_delivered_new_root": true,
+     "node2_delivered_new_root": true,
+     "sync_samples": true,
+     "no_sync_alarm": true,
+     "cells_reserved": true,
+     "cells_installed_both_ends": true,
+     "switch_at_target_asn": true
+    },
+    "verified": true
+   },
+   "3": {
+    "formation_s": 119.001616,
+    "root_start_offset_ms": 0.0,
+    "handoffs": [
+     {
+      "time_s": 450.022,
+      "from": 2,
+      "to": 1,
+      "target_asn": 44800,
+      "4": {
+       "outage_ms": 929.61600000001,
+       "rejoin_ms": 792.00000000003,
+       "lost_packets": 0,
+       "delivered_to_new_root": true
+      },
+      "2": {
+       "outage_ms": 999.6160000000032,
+       "rejoin_ms": 822.0000000000027,
+       "lost_packets": 0,
+       "delivered_to_new_root": true
+      }
+     }
+    ],
+    "load_pre_pkt_s": {
+     "1": 0.2,
+     "2": 0.6133333333333333
+    },
+    "load_post_pkt_s": {
+     "1": 0.4,
+     "2": 0.4
+    },
+    "jain_pre": 0.7947458351131993,
+    "jain_post": 1.0,
+    "pdr_pct": 100.0,
+    "packets_generated": 698,
+    "packets_received": 698,
+    "latency_ms_mean": 209.50747277936856,
+    "latency_ms_p95": 689.3182000000334,
+    "radio_dc_pct_mean": 5.591055555555555,
+    "cell_util_pct_mean": 1.3405865921787707,
+    "q_occ_mean": 0.08611111111111111,
+    "sync_samples": 299,
+    "sync_diff_abs_max_us": 0.0,
+    "sync_diff_abs_mean_us": 0.0,
+    "sync_asn_mismatch": 27,
+    "sync_alarms": 0,
+    "sdn_msgs_per_min": 24.240926764687718,
+    "sdn_ctrl_msgs_per_min": 1.502536782935189,
+    "sdn_telem_msgs_per_min": 22.738389981752526,
+    "sixp_msgs_per_min": 0.0,
+    "eb_msgs_per_min_config": 210.0,
+    "decisions": [
+     {
+      "t_ms": "430026",
+      "j": "0.8",
+      "pred_j": "1",
+      "moved_load": "0.2",
+      "move": "4",
+      "subtree": "4,2",
+      "from": "R2",
+      "to": "R1",
+      "parent": "1",
+      "target_asn": "44800",
+      "pre_window_ms": "20000"
+     }
+    ],
+    "pre_reserve_cells": 6,
+    "pre_reserve_installed": 14,
+    "ctrl_giveups": 0,
+    "pre_reserve_fail": 0,
+    "cells_missing": 0,
+    "switch_late": 0,
+    "checks": {
+     "formed_before_warmup": true,
+     "handoff_started": true,
+     "node4_delivered_new_root": true,
+     "node2_delivered_new_root": true,
+     "sync_samples": true,
+     "no_sync_alarm": true,
+     "cells_reserved": true,
+     "cells_installed_both_ends": true,
+     "switch_at_target_asn": true
+    },
+    "verified": true
+   }
+  },
+  "dynamic_reverse": {
+   "1": {
+    "formation_s": 147.040616,
+    "root_start_offset_ms": 0.0,
+    "handoffs": [
+     {
+      "time_s": 450.061,
+      "from": 2,
+      "to": 1,
+      "target_asn": 44800,
+      "4": {
+       "outage_ms": 649.6160000000373,
+       "rejoin_ms": 512.0000000000005,
+       "lost_packets": 0,
+       "delivered_to_new_root": true
+      },
+      "2": {
+       "outage_ms": 789.6160000000236,
+       "rejoin_ms": 542.00000000003,
+       "lost_packets": 0,
+       "delivered_to_new_root": true
+      }
+     },
+     {
+      "time_s": 860.061,
+      "from": 1,
+      "to": 2,
+      "target_asn": 85800,
+      "4": {
+       "outage_ms": 919.6160000000191,
+       "rejoin_ms": 822.0000000000027,
+       "lost_packets": 0,
+       "delivered_to_new_root": true
+      },
+      "2": {
+       "outage_ms": 1269.6159999999281,
+       "rejoin_ms": 1091.9999999999845,
+       "lost_packets": 0,
+       "delivered_to_new_root": true
+      }
+     }
+    ],
+    "load_pre_pkt_s": {
+     "1": 0.2,
+     "2": 0.6
+    },
+    "load_post_pkt_s": {
+     "1": 0.395,
+     "2": 0.4
+    },
+    "jain_pre": 0.8000000000000002,
+    "jain_post": 0.9999604461672336,
+    "pdr_pct": 100.0,
+    "packets_generated": 938,
+    "packets_received": 938,
+    "latency_ms_mean": 156.78341151385496,
+    "latency_ms_p95": 451.4228000001107,
+    "radio_dc_pct_mean": 5.134687499999999,
+    "cell_util_pct_mean": 1.4103541666666668,
+    "q_occ_mean": 0.10625,
+    "sync_samples": 374,
+    "sync_diff_abs_max_us": 0.0,
+    "sync_diff_abs_mean_us": 0.0,
+    "sync_asn_mismatch": 37,
+    "sync_alarms": 0,
+    "sdn_msgs_per_min": 26.1159529619109,
+    "sdn_ctrl_msgs_per_min": 3.1243011212101996,
+    "sdn_telem_msgs_per_min": 22.9916518407007,
+    "sixp_msgs_per_min": 0.0,
+    "eb_msgs_per_min_config": 210.0,
+    "decisions": [
+     {
+      "t_ms": "430065",
+      "j": "0.8",
+      "pred_j": "1",
+      "moved_load": "0.2",
+      "move": "4",
+      "subtree": "4,2",
+      "from": "R2",
+      "to": "R1",
+      "parent": "1",
+      "target_asn": "44800",
+      "pre_window_ms": "20000"
+     },
+     {
+      "t_ms": "840065",
+      "j": "0.8138",
+      "pred_j": "0.9706",
+      "moved_load": "0.1167",
+      "move": "4",
+      "subtree": "4,2",
+      "from": "R1",
+      "to": "R2",
+      "parent": "6",
+      "target_asn": "85800",
+      "pre_window_ms": "20000"
+     }
+    ],
+    "pre_reserve_cells": 9,
+    "pre_reserve_installed": 25,
+    "ctrl_giveups": 0,
+    "pre_reserve_fail": 2,
+    "cells_missing": 0,
+    "switch_late": 0,
+    "load_post_reverse_pkt_s": {
+     "1": 0.6,
+     "2": 0.2
+    },
+    "jain_after_rate_change": 0.6968454258675079,
+    "jain_post_reverse": 0.8000000000000002,
+    "jain_min_ctrl_after_rate_change": null,
+    "reverse_decision_delay_s": 60.061000000000035,
+    "checks": {
+     "formed_before_warmup": true,
+     "handoff_started": true,
+     "node4_delivered_new_root": true,
+     "node2_delivered_new_root": true,
+     "sync_samples": true,
+     "no_sync_alarm": true,
+     "cells_reserved": true,
+     "cells_installed_both_ends": true,
+     "switch_at_target_asn": true,
+     "reverse_handoff": true
+    },
+    "verified": true
+   },
+   "2": {
+    "formation_s": 133.557616,
+    "root_start_offset_ms": 0.0,
+    "handoffs": [
+     {
+      "time_s": 450.018,
+      "from": 2,
+      "to": 1,
+      "target_asn": 44800,
+      "4": {
+       "outage_ms": 999.6160000000032,
+       "rejoin_ms": 792.00000000003,
+       "lost_packets": 0,
+       "delivered_to_new_root": true
+      },
+      "2": {
+       "outage_ms": 1139.6160000000464,
+       "rejoin_ms": 822.0000000000027,
+       "lost_packets": 1,
+       "delivered_to_new_root": true
+      }
+     },
+     {
+      "time_s": 850.018,
+      "from": 1,
+      "to": 2,
+      "target_asn": 84800,
+      "4": {
+       "outage_ms": 979.6159999999645,
+       "rejoin_ms": 812.0000000000118,
+       "lost_packets": 1,
+       "delivered_to_new_root": true
+      },
+      "2": {
+       "outage_ms": 1259.6159999999372,
+       "rejoin_ms": 1081.9999999999936,
+       "lost_packets": 0,
+       "delivered_to_new_root": true
+      }
+     }
+    ],
+    "load_pre_pkt_s": {
+     "1": 0.2,
+     "2": 0.6
+    },
+    "load_post_pkt_s": {
+     "1": 0.405,
+     "2": 0.4
+    },
+    "jain_pre": 0.8000000000000002,
+    "jain_post": 0.9999614227297275,
+    "pdr_pct": 99.78768577494692,
+    "packets_generated": 942,
+    "packets_received": 940,
+    "latency_ms_mean": 267.29315319148986,
+    "latency_ms_p95": 1145.0659999998147,
+    "radio_dc_pct_mean": 5.123583333333333,
+    "cell_util_pct_mean": 1.5511273486430064,
+    "q_occ_mean": 0.125,
+    "sync_samples": 374,
+    "sync_diff_abs_max_us": 0.0,
+    "sync_diff_abs_mean_us": 0.0,
+    "sync_asn_mismatch": 37,
+    "sync_alarms": 0,
+    "sdn_msgs_per_min": 26.43563523629853,
+    "sdn_ctrl_msgs_per_min": 3.364535393710722,
+    "sdn_telem_msgs_per_min": 23.07109984258781,
+    "sixp_msgs_per_min": 0.0,
+    "eb_msgs_per_min_config": 210.0,
+    "decisions": [
+     {
+      "t_ms": "430022",
+      "j": "0.8",
+      "pred_j": "1",
+      "moved_load": "0.2",
+      "move": "4",
+      "subtree": "4,2",
+      "from": "R2",
+      "to": "R1",
+      "parent": "1",
+      "target_asn": "44800",
+      "pre_window_ms": "20000"
+     },
+     {
+      "t_ms": "830022",
+      "j": "0.8926",
+      "pred_j": "0.9996",
+      "moved_load": "0.15",
+      "move": "4",
+      "subtree": "4,2",
+      "from": "R1",
+      "to": "R2",
+      "parent": "6",
+      "target_asn": "84800",
+      "pre_window_ms": "20000"
+     }
+    ],
+    "pre_reserve_cells": 9,
+    "pre_reserve_installed": 27,
+    "ctrl_giveups": 0,
+    "pre_reserve_fail": 2,
+    "cells_missing": 0,
+    "switch_late": 0,
+    "load_post_reverse_pkt_s": {
+     "1": 0.6,
+     "2": 0.2
+    },
+    "jain_after_rate_change": 0.6975103734439835,
+    "jain_post_reverse": 0.8000000000000002,
+    "jain_min_ctrl_after_rate_change": null,
+    "reverse_decision_delay_s": 50.01800000000003,
+    "checks": {
+     "formed_before_warmup": true,
+     "handoff_started": true,
+     "node4_delivered_new_root": true,
+     "node2_delivered_new_root": true,
+     "sync_samples": true,
+     "no_sync_alarm": true,
+     "cells_reserved": true,
+     "cells_installed_both_ends": true,
+     "switch_at_target_asn": true,
+     "reverse_handoff": true
+    },
+    "verified": true
+   },
+   "3": {
+    "formation_s": 119.001616,
+    "root_start_offset_ms": 0.0,
+    "handoffs": [
+     {
+      "time_s": 450.022,
+      "from": 2,
+      "to": 1,
+      "target_asn": 44800,
+      "4": {
+       "outage_ms": 929.61600000001,
+       "rejoin_ms": 792.00000000003,
+       "lost_packets": 0,
+       "delivered_to_new_root": true
+      },
+      "2": {
+       "outage_ms": 999.6160000000032,
+       "rejoin_ms": 822.0000000000027,
+       "lost_packets": 0,
+       "delivered_to_new_root": true
+      }
+     },
+     {
+      "time_s": 860.022,
+      "from": 1,
+      "to": 2,
+      "target_asn": 85800,
+      "4": {
+       "outage_ms": 639.6159999999327,
+       "rejoin_ms": 541.9999999999163,
+       "lost_packets": 0,
+       "delivered_to_new_root": true
+      },
+      "2": {
+       "outage_ms": 919.6159999999054,
+       "rejoin_ms": 811.9999999998981,
+       "lost_packets": 0,
+       "delivered_to_new_root": true
+      }
+     }
+    ],
+    "load_pre_pkt_s": {
+     "1": 0.2,
+     "2": 0.6133333333333333
+    },
+    "load_post_pkt_s": {
+     "1": 0.41,
+     "2": 0.4
+    },
+    "jain_pre": 0.7947458351131993,
+    "jain_post": 0.9998476074367573,
+    "pdr_pct": 100.0,
+    "packets_generated": 942,
+    "packets_received": 942,
+    "latency_ms_mean": 241.9990870488437,
+    "latency_ms_p95": 959.9660000000133,
+    "radio_dc_pct_mean": 5.132395833333333,
+    "cell_util_pct_mean": 1.4885564853556486,
+    "q_occ_mean": 0.11041666666666666,
+    "sync_samples": 374,
+    "sync_diff_abs_max_us": 0.0,
+    "sync_diff_abs_mean_us": 0.0,
+    "sync_asn_mismatch": 37,
+    "sync_alarms": 0,
+    "sdn_msgs_per_min": 25.674677931659698,
+    "sdn_ctrl_msgs_per_min": 2.6836246824043677,
+    "sdn_telem_msgs_per_min": 22.99105324925533,
+    "sixp_msgs_per_min": 0.0,
+    "eb_msgs_per_min_config": 210.0,
+    "decisions": [
+     {
+      "t_ms": "430026",
+      "j": "0.8",
+      "pred_j": "1",
+      "moved_load": "0.2",
+      "move": "4",
+      "subtree": "4,2",
+      "from": "R2",
+      "to": "R1",
+      "parent": "1",
+      "target_asn": "44800",
+      "pre_window_ms": "20000"
+     },
+     {
+      "t_ms": "840026",
+      "j": "0.8378",
+      "pred_j": "0.975",
+      "moved_load": "0.1167",
+      "move": "4",
+      "subtree": "4,2",
+      "from": "R1",
+      "to": "R2",
+      "parent": "6",
+      "target_asn": "85800",
+      "pre_window_ms": "20000"
+     }
+    ],
+    "pre_reserve_cells": 9,
+    "pre_reserve_installed": 20,
+    "ctrl_giveups": 0,
+    "pre_reserve_fail": 2,
+    "cells_missing": 0,
+    "switch_late": 0,
+    "load_post_reverse_pkt_s": {
+     "1": 0.6,
+     "2": 0.2025
+    },
+    "jain_after_rate_change": 0.696845425867508,
+    "jain_post_reverse": 0.8029877963248703,
+    "jain_min_ctrl_after_rate_change": null,
+    "reverse_decision_delay_s": 60.02200000000005,
+    "checks": {
+     "formed_before_warmup": true,
+     "handoff_started": true,
+     "node4_delivered_new_root": true,
+     "node2_delivered_new_root": true,
+     "sync_samples": true,
+     "no_sync_alarm": true,
+     "cells_reserved": true,
+     "cells_installed_both_ends": true,
+     "switch_at_target_asn": true,
+     "reverse_handoff": true
+    },
+    "verified": true
+   }
+  }
+ }
+}

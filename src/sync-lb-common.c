@@ -1,5 +1,5 @@
 /*
- * tsch-sync-lb: run-time PAN filter and shared helpers.
+ * tsch-sync-lb: run-time PAN filter, schedule helpers and shared utilities.
  *
  * Two TSCH networks (R1, R2) share the same channels but use different PAN
  * IDs. Contiki-NG only offers a compile-time PAN filter, so association is
@@ -55,6 +55,24 @@ sync_lb_id_of_lladdr(const linkaddr_t *addr)
   return addr == NULL ? 0 : addr->u8[LINKADDR_SIZE - 1];
 }
 /*---------------------------------------------------------------------------*/
+void
+sync_lb_lladdr_of_id(uint16_t id, linkaddr_t *addr)
+{
+  int i;
+  /* Same layout as arch/platform/cooja/platform.c */
+  for(i = 0; i < LINKADDR_SIZE; i += 2) {
+    addr->u8[i] = id >> 8;
+    addr->u8[i + 1] = id & 0xff;
+  }
+}
+/*---------------------------------------------------------------------------*/
+void
+sync_lb_ipaddr_of_id(uint16_t id, uint16_t prefix, uip_ipaddr_t *addr)
+{
+  /* IID = lladdr with the U/L bit flipped */
+  uip_ip6addr(addr, prefix, 0, 0, 0, 0x0200 ^ id, id, id, id);
+}
+/*---------------------------------------------------------------------------*/
 unsigned long
 sync_lb_now_ms(void)
 {
@@ -73,6 +91,69 @@ sync_lb_seed_random(void)
   /* Cooja boots motes at seed-dependent random times, so RTIMER_NOW()
    * makes every random stream depend on the simulation seed. */
   RANDOM_PRNG.seed(((uint64_t)RTIMER_NOW() << 16) ^ ((uint64_t)node_id << 48) ^ node_id);
+}
+/*---------------------------------------------------------------------------*/
+uint16_t
+sync_lb_shared_choff(uint8_t net)
+{
+#if SYNC_LB_PARTITION
+  return net == 2 ? 1 : 0;
+#else
+  (void)net;
+  return 0;
+#endif
+}
+/*---------------------------------------------------------------------------*/
+void
+sync_lb_apply_shared_cell(uint8_t net)
+{
+#if SYNC_LB_PARTITION
+  struct tsch_slotframe *sf = tsch_schedule_get_slotframe_by_handle(0);
+  uint16_t ch = sync_lb_shared_choff(net);
+
+  if(sf == NULL || tsch_schedule_get_link_by_offsets(sf, 0, ch) != NULL) {
+    return;
+  }
+  tsch_schedule_remove_link_by_offsets(sf, 0, 0);
+  tsch_schedule_remove_link_by_offsets(sf, 0, 1);
+  tsch_schedule_add_link(sf,
+      LINK_OPTION_RX | LINK_OPTION_TX | LINK_OPTION_SHARED | LINK_OPTION_TIME_KEEPING,
+      LINK_TYPE_ADVERTISING, &tsch_broadcast_address, 0, ch, 1);
+#else
+  (void)net;
+#endif
+}
+/*---------------------------------------------------------------------------*/
+int
+sync_lb_add_dedicated_link(uint8_t options, uint16_t peer, uint16_t ts, uint16_t ch)
+{
+  struct tsch_slotframe *sf;
+  linkaddr_t addr;
+  uint8_t opt = 0;
+
+  sf = tsch_schedule_get_slotframe_by_handle(SYNC_LB_DEDICATED_SF_HANDLE);
+  if(sf == NULL) {
+    sf = tsch_schedule_add_slotframe(SYNC_LB_DEDICATED_SF_HANDLE, SYNC_LB_SLOTFRAME_LEN);
+  }
+  if(sf == NULL) {
+    return 0;
+  }
+  sync_lb_lladdr_of_id(peer, &addr);
+  if(options & 1) {
+    opt |= LINK_OPTION_TX;
+    tsch_queue_add_nbr(&addr);
+  }
+  if(options & 2) {
+    opt |= LINK_OPTION_RX;
+  }
+  return tsch_schedule_add_link(sf, opt, LINK_TYPE_NORMAL, &addr, ts, ch, 1) != NULL;
+}
+/*---------------------------------------------------------------------------*/
+int
+sync_lb_remove_dedicated_link(uint16_t ts, uint16_t ch)
+{
+  struct tsch_slotframe *sf = tsch_schedule_get_slotframe_by_handle(SYNC_LB_DEDICATED_SF_HANDLE);
+  return sf != NULL && tsch_schedule_remove_link_by_offsets(sf, ts, ch);
 }
 /*---------------------------------------------------------------------------*/
 static void
@@ -105,6 +186,8 @@ sync_lb_tsch_joining_network(void)
 
   sync_lb_target_pan = pan;
   sync_lb_follow_valid = 0;
+  /* Use the shared cell of the joined network's partition */
+  sync_lb_apply_shared_cell(sync_lb_net_of_pan(pan));
   notify(SYNC_LB_EV_JOINED);
   tsch_rpl_callback_joining_network();
 }

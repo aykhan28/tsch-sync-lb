@@ -58,9 +58,40 @@
 #define SYNC_LB_R2_ASN_OFFSET 1000000UL
 #endif
 
+/*
+ * Operating mode:
+ *   0 = baseline: unsynchronized roots, node-triggered break-before-make
+ *       handoff of SYNC_LB_HANDOFF_NODE at SYNC_LB_HANDOFF_TIME_S;
+ *   1 = synchronized: both roots start on a controller START command (same
+ *       ASN, aligned slots); the SDN controller pre-reserves cells and
+ *       triggers a make-before-break switch at a target ASN.
+ */
+#ifndef SYNC_LB_MODE
+#define SYNC_LB_MODE 0
+#endif
+
+/* Inter-network interference partitioning (mode 1): R1 uses channel
+ * offsets {0, 2}, R2 uses {1, 3} for shared and dedicated cells. */
+#ifndef SYNC_LB_PARTITION
+#define SYNC_LB_PARTITION 0
+#endif
+
+/* Dynamic reverse-load scenario: at this time (s, 0 = disabled) the
+ * application rates are swapped (R1 sensors -> R2 period, R2 -> R1 period). */
+#ifndef SYNC_LB_REVERSE_TIME_S
+#define SYNC_LB_REVERSE_TIME_S 0
+#endif
+
 #define SYNC_LB_UDP_PORT 5678
+#define SYNC_LB_TELEM_PORT 5679
+#define SYNC_LB_CTRL_PORT 5680
 #define SYNC_LB_TELEM_PERIOD_S 30
 #define SYNC_LB_ROOT_STAT_PERIOD_S 30
+/* Slotframe holding controller-installed dedicated cells (same length as
+ * the minimal slotframe so that cell coordinates are directly comparable) */
+#define SYNC_LB_DEDICATED_SF_HANDLE 1
+/* Retry period of the unicast DIS sent by a switching subtree node */
+#define SYNC_LB_DIS_RETRY_MS 250
 
 /*---------------------------------------------------------------------------*/
 /* TSCH                                                                      */
@@ -96,6 +127,7 @@
 /* Misc                                                                      */
 /*---------------------------------------------------------------------------*/
 #define ENERGEST_CONF_ON 1
+#define LINK_STATS_CONF_PACKET_COUNTERS 1
 #define SICSLOWPAN_CONF_FRAG 0
 #define UIP_CONF_BUFFER_SIZE 160
 

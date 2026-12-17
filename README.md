@@ -15,7 +15,7 @@ Load balancing in 6TiSCH networks normally relies on break-before-make parent sw
 ```
 src/          Contiki-NG node, root and 6TiSCH sync/handoff firmware
 controller/   SDN synchronization and cell pre-reservation controller
-scenarios/    Cooja .csc simulation files
+scenarios/    Topology generator, Cooja .csc files and headless runners
 analysis/     Analytical A1–A4 scripts, log parsers, plotting scripts
 docs/         Architecture specs, analytical notes, experiment protocol
 third_party/  (ignored) external dependencies, e.g. a fresh Contiki-NG clone
@@ -47,3 +47,27 @@ Results and derivations: [`docs/analytical_a1_a4.md`](docs/analytical_a1_a4.md).
 .venv/bin/python analysis/parse_baseline.py   # mean ± std -> docs/baseline_results.json, figures
 ```
 Design and results: [`docs/baseline_results.md`](docs/baseline_results.md).
+Note: `scenarios/run_experiments.py` (below) re-runs the `baseline` group with the Phase 3 firmware
+(`SYNC_LB_MODE=0`) and overwrites `logs/baseline_seed<N>.log`; the Phase 2 numbers in
+`docs/baseline_results.md` are kept as a reference.
+
+### Synchronized make-before-break, partitioning, dynamic reversal (B3-B8)
+```bash
+.venv/bin/python scenarios/topology.py                 # regenerate all four topo_dual_tsch_<group>.csc
+.venv/bin/python scenarios/run_experiments.py          # baseline, sync_unpart, sync_part, dynamic_reverse x seeds 1 2 3
+.venv/bin/python scenarios/run_experiments.py --scenarios sync_part --seeds 1   # single run
+.venv/bin/python analysis/parse_sync_lb.py             # -> docs/sync_lb_results.{json,md}, docs/figures/*.png
+```
+
+| Group | Firmware defines | SDN controller | Duration |
+|-------|------------------|----------------|----------|
+| `baseline` | `SYNC_LB_MODE=0` | none (break-before-make at 450 s) | 1200 s |
+| `sync_unpart` | `SYNC_LB_MODE=1,SYNC_LB_PARTITION=0` | synchronized start, MBB at target ASN | 1200 s |
+| `sync_part` | `SYNC_LB_MODE=1,SYNC_LB_PARTITION=1` | as above, R1 ch {0,2} / R2 ch {1,3} | 1200 s |
+| `dynamic_reverse` | `sync_part` + `SYNC_LB_REVERSE_TIME_S=800` | as above, rates swapped at 800 s | 1500 s |
+
+The controller (`controller/sdn_controller.js`) runs inside the Cooja ScriptRunner; `scenarios/topology.py`
+embeds it into each synchronized `.csc` together with its parameters (`CONTROLLER_CFG`). Each run writes
+`logs/<group>_seed<N>.log` (event log) and `logs/<group>_seed<N>_cooja.log` (console).
+Design and results: [`docs/sync_lb_results.md`](docs/sync_lb_results.md), controller interface:
+[`controller/README.md`](controller/README.md).

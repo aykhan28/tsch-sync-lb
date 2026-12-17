@@ -21,6 +21,7 @@ CONTIKI = ROOT / "third_party" / "contiki-ng"
 COOJA = CONTIKI / "tools" / "cooja"
 LOGS = ROOT / "logs"
 DEFAULT_CSC = ROOT / "scenarios" / "topo_dual_tsch_baseline.csc"
+TIMEOUT_S = 600
 
 
 def run_seed(csc: Path, seed: int, prefix: str) -> bool:
@@ -31,12 +32,17 @@ def run_seed(csc: Path, seed: int, prefix: str) -> bool:
     console = LOGS / f"{prefix}_seed{seed}_cooja.log"
     args = (f"--no-gui --contiki={CONTIKI} --logdir={out_dir} "
             f"--random-seed={seed} {csc}")
-    cmd = [str(COOJA / "gradlew"), "--no-watch-fs", "-p", str(COOJA), "run",
+    cmd = [str(COOJA / "gradlew"), "--no-daemon", "--no-watch-fs", "-p", str(COOJA), "run",
            "-Dslf4j.provider=ch.qos.logback.classic.spi.LogbackServiceProvider",
            f"--args={args}"]
     t0 = time.time()
     with console.open("w") as fh:
-        rc = subprocess.run(cmd, stdout=fh, stderr=subprocess.STDOUT, cwd=COOJA).returncode
+        try:
+            rc = subprocess.run(cmd, stdout=fh, stderr=subprocess.STDOUT, cwd=COOJA,
+                                timeout=TIMEOUT_S).returncode
+        except subprocess.TimeoutExpired:
+            rc = -1
+            fh.write(f"\nrun_baseline: timeout after {TIMEOUT_S} s\n")
     testlog = out_dir / "COOJA.testlog"
     ok = rc == 0 and testlog.exists()
     if ok:
