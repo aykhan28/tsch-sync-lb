@@ -71,3 +71,14 @@ embeds it into each synchronized `.csc` together with its parameters (`CONTROLLE
 `logs/<group>_seed<N>.log` (event log) and `logs/<group>_seed<N>_cooja.log` (console).
 Design and results: [`docs/sync_lb_results.md`](docs/sync_lb_results.md), controller interface:
 [`controller/README.md`](controller/README.md).
+
+### Final report and submission archive
+```bash
+.venv/bin/python report/build_report.py            # report/aykhan_shirinzade_odev2.tex -> .pdf
+.venv/bin/python scripts/package_submission.py     # -> aykhan_shirinzade_odev2.zip (git-ignored)
+```
+The report source is standard LaTeX and also compiles with `pdflatex`/`xelatex`. No TeX distribution is
+installed in the isolated environment, so `report/build_report.py` typesets the LaTeX subset used by the
+report with matplotlib (A4, numbered sections, figures, tables, references); `--preview DIR` writes PNG
+previews of every page. The archive contains the PDF, `src/`, `controller/`, `scenarios/`, `analysis/`,
+`README.md`, `requirements.txt` and `docs/environment.md`, taken from git-tracked files only.
