@@ -39,3 +39,11 @@ python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python analysis/analytical_a1_a4.py
 ```
 Results and derivations: [`docs/analytical_a1_a4.md`](docs/analytical_a1_a4.md).
+
+### Baseline simulation (B1/B2)
+```bash
+.venv/bin/python scenarios/topology.py        # regenerate scenarios/topo_dual_tsch_baseline.csc
+.venv/bin/python scenarios/run_baseline.py    # headless Cooja, seeds 1 2 3 -> logs/
+.venv/bin/python analysis/parse_baseline.py   # mean ± std -> docs/baseline_results.json, figures
+```
+Design and results: [`docs/baseline_results.md`](docs/baseline_results.md).

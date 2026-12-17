@@ -1,0 +1,353 @@
+{
+  "windows_s": {
+    "warmup": 300.0,
+    "pre": [
+      300.0,
+      450.0
+    ],
+    "post": [
+      750.0,
+      1200.0
+    ],
+    "pdr": [
+      300.0,
+      1170.0
+    ]
+  },
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "aggregate": {
+    "outage_node4_ms": {
+      "mean": 89884.28266666662,
+      "std": 46732.32834273652,
+      "values": [
+        52270.61599999996,
+        142199.61599999998,
+        75182.61599999994
+      ]
+    },
+    "outage_node2_ms": {
+      "mean": 111374.28266666668,
+      "std": 36548.42298011411,
+      "values": [
+        77190.61600000004,
+        149899.61600000004,
+        107032.61599999997
+      ]
+    },
+    "rejoin_node4_ms": {
+      "mean": 84334.3333333333,
+      "std": 46704.74636836531,
+      "values": [
+        43000.99999999998,
+        135000.99999999997,
+        75000.99999999997
+      ]
+    },
+    "rejoin_node2_ms": {
+      "mean": 105129.34000000001,
+      "std": 41180.52601566426,
+      "values": [
+        68159.02,
+        149513.00000000003,
+        97716.00000000001
+      ]
+    },
+    "desync_node2_ms": {
+      "mean": 29471.353333333318,
+      "std": 692.2126359243421,
+      "values": [
+        28693.01999999999,
+        29703.019999999982,
+        30018.01999999998
+      ]
+    },
+    "lost_node4": {
+      "mean": 8.666666666666666,
+      "std": 4.725815626252608,
+      "values": [
+        5.0,
+        14.0,
+        7.0
+      ]
+    },
+    "lost_node2": {
+      "mean": 10.333333333333334,
+      "std": 3.511884584284246,
+      "values": [
+        7.0,
+        14.0,
+        10.0
+      ]
+    },
+    "lost_total": {
+      "mean": 19.0,
+      "std": 8.18535277187245,
+      "values": [
+        12.0,
+        28.0,
+        17.0
+      ]
+    },
+    "load_R1_pre": {
+      "mean": 0.20000000000000004,
+      "std": 3.3993498887762956e-17,
+      "values": [
+        0.2,
+        0.2,
+        0.2
+      ]
+    },
+    "load_R2_pre": {
+      "mean": 0.6,
+      "std": 0.0,
+      "values": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    "load_R1_post": {
+      "mean": 0.4000000000000001,
+      "std": 6.798699777552591e-17,
+      "values": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "load_R2_post": {
+      "mean": 0.4000000000000001,
+      "std": 6.798699777552591e-17,
+      "values": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "jain_pre": {
+      "mean": 0.8000000000000002,
+      "std": 0.0,
+      "values": [
+        0.8000000000000002,
+        0.8000000000000002,
+        0.8000000000000002
+      ]
+    },
+    "jain_post": {
+      "mean": 1.0,
+      "std": 0.0,
+      "values": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "pdr_pct": {
+      "mean": 97.27011494252874,
+      "std": 1.1760564327402951,
+      "values": [
+        98.27586206896552,
+        95.97701149425288,
+        97.55747126436782
+      ]
+    },
+    "latency_ms": {
+      "mean": 230.76240879826403,
+      "std": 29.459096437179273,
+      "values": [
+        198.43902923977646,
+        237.7459880239413,
+        256.10220913107435
+      ]
+    },
+    "latency_p95_ms": {
+      "mean": 762.0533333333278,
+      "std": 87.45902229806624,
+      "values": [
+        693.7160000000007,
+        731.8279999999843,
+        860.6159999999988
+      ]
+    },
+    "radio_dc_pct": {
+      "mean": 4.696805555555556,
+      "std": 0.4227097039661625,
+      "values": [
+        4.342472222222222,
+        5.164694444444445,
+        4.5832500000000005
+      ]
+    },
+    "formation_s": {
+      "mean": 153.06794933333333,
+      "std": 86.72219679720604,
+      "values": [
+        77.344616,
+        134.182616,
+        247.676616
+      ]
+    },
+    "r2_start_offset_ms": {
+      "mean": 3078.6666666666665,
+      "std": 393.99534684223534,
+      "values": [
+        3394.0,
+        3205.0,
+        2637.0
+      ]
+    }
+  },
+  "per_seed": {
+    "1": {
+      "checks": {
+        "handoff_start": true,
+        "handoff_done": true,
+        "node4_delivered_to_R1": true,
+        "node2_delivered_to_R1": true,
+        "formed_before_warmup": true
+      },
+      "verified": true,
+      "formation_s": 77.344616,
+      "r2_start_offset_ms": 3394.0,
+      "handoff_time_s": 450.814,
+      "handoff": {
+        "4": {
+          "outage_ms": 52270.61599999996,
+          "rejoin_ms": 43000.99999999998,
+          "gap_since_last_old_rx_ms": 60045.99999999999,
+          "lost_packets": 5,
+          "delivered_to_new_root": true
+        },
+        "2": {
+          "outage_ms": 77190.61600000004,
+          "rejoin_ms": 68159.02,
+          "gap_since_last_old_rx_ms": 80976.00000000006,
+          "lost_packets": 7,
+          "delivered_to_new_root": true,
+          "desync_after_ms": 28693.01999999999
+        }
+      },
+      "load_pre_pkt_s": {
+        "1": 0.2,
+        "2": 0.6
+      },
+      "load_post_pkt_s": {
+        "1": 0.4,
+        "2": 0.4
+      },
+      "jain_pre": 0.8000000000000002,
+      "jain_post": 1.0,
+      "pdr_pct": 98.27586206896552,
+      "packets_generated": 696,
+      "packets_received": 684,
+      "latency_ms_mean": 198.43902923977646,
+      "latency_ms_p95": 693.7160000000007,
+      "hops_mean": 1.8435672514619883,
+      "radio_dc_pct_mean": 4.342472222222222,
+      "radio_dc_tx_pct_mean": 0.05897222222222223,
+      "rejected_ebs_max_node": 1
+    },
+    "2": {
+      "checks": {
+        "handoff_start": true,
+        "handoff_done": true,
+        "node4_delivered_to_R1": true,
+        "node2_delivered_to_R1": true,
+        "formed_before_warmup": true
+      },
+      "verified": true,
+      "formation_s": 134.182616,
+      "r2_start_offset_ms": 3205.0,
+      "handoff_time_s": 450.413,
+      "handoff": {
+        "4": {
+          "outage_ms": 142199.61599999998,
+          "rejoin_ms": 135000.99999999997,
+          "gap_since_last_old_rx_ms": 150015.0,
+          "lost_packets": 14,
+          "delivered_to_new_root": true
+        },
+        "2": {
+          "outage_ms": 149899.61600000004,
+          "rejoin_ms": 149513.00000000003,
+          "gap_since_last_old_rx_ms": 149945.00000000006,
+          "lost_packets": 14,
+          "delivered_to_new_root": true,
+          "desync_after_ms": 29703.019999999982
+        }
+      },
+      "load_pre_pkt_s": {
+        "1": 0.2,
+        "2": 0.6
+      },
+      "load_post_pkt_s": {
+        "1": 0.4,
+        "2": 0.4
+      },
+      "jain_pre": 0.8000000000000002,
+      "jain_post": 1.0,
+      "pdr_pct": 95.97701149425288,
+      "packets_generated": 696,
+      "packets_received": 668,
+      "latency_ms_mean": 237.7459880239413,
+      "latency_ms_p95": 731.8279999999843,
+      "hops_mean": 1.8038922155688624,
+      "radio_dc_pct_mean": 5.164694444444445,
+      "radio_dc_tx_pct_mean": 0.05905555555555555,
+      "rejected_ebs_max_node": 3
+    },
+    "3": {
+      "checks": {
+        "handoff_start": true,
+        "handoff_done": true,
+        "node4_delivered_to_R1": true,
+        "node2_delivered_to_R1": true,
+        "formed_before_warmup": true
+      },
+      "verified": true,
+      "formation_s": 247.676616,
+      "r2_start_offset_ms": 2637.0,
+      "handoff_time_s": 450.547,
+      "handoff": {
+        "4": {
+          "outage_ms": 75182.61599999994,
+          "rejoin_ms": 75000.99999999997,
+          "gap_since_last_old_rx_ms": 80092.99999999996,
+          "lost_packets": 7,
+          "delivered_to_new_root": true
+        },
+        "2": {
+          "outage_ms": 107032.61599999997,
+          "rejoin_ms": 97716.00000000001,
+          "gap_since_last_old_rx_ms": 110122.99999999999,
+          "lost_packets": 10,
+          "delivered_to_new_root": true,
+          "desync_after_ms": 30018.01999999998
+        }
+      },
+      "load_pre_pkt_s": {
+        "1": 0.2,
+        "2": 0.6
+      },
+      "load_post_pkt_s": {
+        "1": 0.4,
+        "2": 0.4
+      },
+      "jain_pre": 0.8000000000000002,
+      "jain_post": 1.0,
+      "pdr_pct": 97.55747126436782,
+      "packets_generated": 696,
+      "packets_received": 679,
+      "latency_ms_mean": 256.10220913107435,
+      "latency_ms_p95": 860.6159999999988,
+      "hops_mean": 1.8306332842415316,
+      "radio_dc_pct_mean": 4.5832500000000005,
+      "radio_dc_tx_pct_mean": 0.06241666666666666,
+      "rejected_ebs_max_node": 7
+    }
+  }
+}
