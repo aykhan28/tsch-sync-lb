@@ -48,11 +48,13 @@ BODY_PT = 9.6
 LEAD = 1.27                              # line height / font size
 PAR_SKIP = 3.2
 FLOAT_SKIP = 7.0
+CAPTION_GAP = 7.0                        # space between a figure image and its caption
 
 plt.rcParams["mathtext.fontset"] = "stix"
+# Embed TrueType (Type 42) fonts: crisp glyphs and correct text extraction
+plt.rcParams["pdf.fonttype"] = 42
 # Unhinted glyphs in the PNG previews so that they match the PDF metrics
 plt.rcParams["text.hinting"] = "none"
-plt.rcParams["text.hinting_factor"] = 1
 FAMILY = {"rm": "STIXGeneral", "tt": "DejaVu Sans Mono"}
 _fp_cache: dict = {}
 
@@ -136,7 +138,11 @@ def parse_inline(s: str, refs: Refs, style: str = "rm") -> list[Piece]:
         if c == "$":
             flush()
             j = s.index("$", i + 1)
-            out.append(Piece(s[i:j + 1], style, math=True))
+            if s[i + 1:j].strip() == "\\pm":
+                # STIX text glyph: same weight and baseline as the surrounding digits
+                out.append(Piece("\u00b1", style))
+            else:
+                out.append(Piece(s[i:j + 1], style, math=True))
             i = j + 1
             continue
         if c == "\\":
@@ -430,7 +436,7 @@ class Doc:
             h = 0.0
             for w, path in b.data["images"]:
                 img = mpimg.imread(self.base / path)
-                h += w * TEXT_W * img.shape[0] / img.shape[1] + 2
+                h += w * TEXT_W * img.shape[0] / img.shape[1] + CAPTION_GAP
             cap = self.lines_of(self.caption_pieces(b), TEXT_W, 8.4)
             return h + len(cap) * 8.4 * LEAD + FLOAT_SKIP * 2
         return self.table_layout(b)["height"] + FLOAT_SKIP * 2
@@ -461,9 +467,11 @@ class Doc:
                 ih = iw * img.shape[0] / img.shape[1]
                 x = MARGIN_X + (TEXT_W - iw) / 2
                 ax = self.fig.add_axes([x / PAGE_W, 1 - (self.y + ih) / PAGE_H, iw / PAGE_W, ih / PAGE_H])
-                ax.imshow(img, interpolation="lanczos")
+                # interpolation="none" makes the PDF backend embed the PNG at its native
+                # resolution (300 DPI) instead of resampling it to the 72 DPI page canvas
+                ax.imshow(img, interpolation="none", aspect="auto")
                 ax.axis("off")
-                self.y += ih + 2
+                self.y += ih + CAPTION_GAP
             self.paragraph(self.caption_pieces(b), size=8.4, justify=True)
         else:
             self.paragraph(self.caption_pieces(b), size=8.4, justify=True)
@@ -550,7 +558,7 @@ class Doc:
 
     def render(self, blocks: list[Block], meta: dict) -> None:
         sec = sub = 0
-        for b in blocks:
+        for bi, b in enumerate(blocks):
             k = b.kind
             if k == "maketitle":
                 self.title(meta)
@@ -566,24 +574,37 @@ class Doc:
                 sub += 1
                 self.heading(b.data["text"], 10.4, f"{sec}.{sub}")
             elif k == "par":
-                self.paragraph(parse_inline(b.data["text"], self.refs))
+                pieces = parse_inline(b.data["text"], self.refs)
+                nxt = blocks[bi + 1] if bi + 1 < len(blocks) else None
+                if nxt is not None and nxt.kind == "dmath":
+                    # keep a short lead-in line ("... is computed as:") with its display formula
+                    n = len(self.lines_of(pieces, TEXT_W, BODY_PT))
+                    if n <= 2:
+                        self.need(n * BODY_PT * LEAD + self.dmath_height(nxt))
+                self.paragraph(pieces)
             elif k == "abstract":
                 self.y += 2
                 self.paragraph([Piece("Özet\u2014", "bf")] + parse_inline(b.data["text"], self.refs, "it"),
                                size=9.0, x0=MARGIN_X + 24, width=TEXT_W - 48)
                 self.y += 4
             elif k == "dmath":
-                lh = BODY_PT * 2.0
-                self.need(lh)
-                self.y += lh * 0.75
-                self.put(PAGE_W / 2, self.y, f"${b.data['text']}$", "rm", BODY_PT + 0.6, True, "center")
-                self.y += lh * 0.25 + PAR_SKIP
+                size = BODY_PT + 0.8
+                expr = f"${b.data['text']}$"
+                _, h, d = text_to_path.get_text_width_height_descent(expr, fprop("rm", size), ismath=True)
+                pad = 0.45 * BODY_PT
+                self.need(self.dmath_height(b))
+                self.y += pad + (h - d)
+                self.put(PAGE_W / 2, self.y, expr, "rm", size, True, "center")
+                self.y += d + pad
             elif k in ("itemize", "enumerate"):
                 for n, it in enumerate(b.data["items"], 1):
                     mark = "\u2022" if k == "itemize" else f"{n}."
-                    self.need(BODY_PT * LEAD)
+                    item = parse_inline(it, self.refs)
+                    n = len(self.lines_of(item, TEXT_W - 14, BODY_PT))
+                    # keep short items on one page so the marker stays on the first line
+                    self.need((n if n <= 6 else 1) * BODY_PT * LEAD)
                     y_before = self.y
-                    self.paragraph(parse_inline(it, self.refs), x0=MARGIN_X + 14, width=TEXT_W - 14)
+                    self.paragraph(item, x0=MARGIN_X + 14, width=TEXT_W - 14)
                     yb = y_before + BODY_PT * LEAD if self.y > y_before else self.y
                     if self.y < y_before:       # paragraph started on a new page
                         yb = MARGIN_TOP + BODY_PT * LEAD
@@ -600,6 +621,11 @@ class Doc:
                     self.y -= PAR_SKIP * 0.5
         while self.deferred:
             self.new_page()
+
+    def dmath_height(self, b: Block) -> float:
+        _, h, _ = text_to_path.get_text_width_height_descent(
+            f"${b.data['text']}$", fprop("rm", BODY_PT + 0.8), ismath=True)
+        return h + 0.9 * BODY_PT
 
     def title(self, meta: dict) -> None:
         self.paragraph(parse_inline(meta["title"], self.refs, "bf"), size=15.5, align="center", justify=False)

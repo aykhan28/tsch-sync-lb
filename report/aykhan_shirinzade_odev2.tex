@@ -42,14 +42,14 @@ Tüm sayılar \texttt{analysis/analytical\_a1\_a4.py} betiği ile üretilmiş ve
 
 \begin{figure}
 \centering
-\includegraphics[width=0.56\linewidth]{a1_modulation_0101.png}
+\includegraphics[width=1.0\linewidth]{a1_modulation_0101.png}
 \caption{A1: \texttt{0101} dizisi için ASK/OOK, FSK ve BPSK dalga biçimleri (yatay eksen: bit süresi $T_b$ cinsinden zaman, dikey eksen: normalize genlik).}
 \label{fig:a1mod}
 \end{figure}
 
 \begin{figure}
 \centering
-\includegraphics[width=0.84\linewidth]{a1_chip_sequences.png}
+\includegraphics[width=1.0\linewidth]{a1_chip_sequences.png}
 \caption{A1: IEEE 802.15.4 O-QPSK 32 çiplik diziler: sembol 10 (\texttt{0101}, standart LSB-önce okuma) ve sembol 5 (MSB-önce okuma); yatay eksen çip indeksi $c_0 \ldots c_{31}$ ($T_c = 0.5$ µs).}
 \label{fig:a1chip}
 \end{figure}
@@ -77,7 +77,7 @@ MaxAck üst sınırı & 2400 & 9776 & 224 \\
 
 \begin{figure}
 \centering
-\includegraphics[width=0.88\linewidth]{a2_timeslot.png}
+\includegraphics[width=1.0\linewidth]{a2_timeslot.png}
 \caption{A2: 10 ms TSCH zaman dilimi içindeki olaylar ve koruma penceresi (yatay eksen: dilim başından itibaren µs).}
 \label{fig:a2}
 \end{figure}
@@ -88,7 +88,7 @@ Her kök en fazla $\pm$30 ppm kayabilir; en kötü durumda iki kök zıt yönde 
 
 \begin{figure}
 \centering
-\includegraphics[width=0.58\linewidth]{a3_sync_drift.png}
+\includegraphics[width=1.0\linewidth]{a3_sync_drift.png}
 \caption{A3: $\pm$30 ppm kayan iki kök arasındaki zaman farkı (µs) ve D1/D2 eşikleri; 4 s periyotlu yeniden senkronizasyon farkı 240 µs ile sınırlar.}
 \label{fig:a3}
 \end{figure}
@@ -117,8 +117,8 @@ $N$ & $T_{EB}$ & Tarama (kapalı form) & Tarama (MC) & $E[T_{\mathrm{unsync}}]$ 
 
 \begin{figure}
 \centering
-\includegraphics[width=0.58\linewidth]{a4_handoff_latency.png}
-\caption{A4: EB periyodu $T_{EB}$'ye (s) göre beklenen BBM geçiş süresi ($N = 4, 16$; $L = 101, 397$) ve senkronize MBB üst sınırları (s, logaritmik).}
+\includegraphics[width=1.0\linewidth]{a4_handoff_latency.png}
+\caption{A4: EB periyodu $T_{EB}$'ye (s) göre beklenen BBM geçiş süresi ($N = 4, 16$; $L = 101, 397$) ve senkronize MBB üst sınırları (s, logaritmik); boş daireler $L = 101$ için Monte Carlo tarama süresine katılım/6P terimleri eklenerek elde edilen değerlerdir.}
 \label{fig:a4}
 \end{figure}
 
@@ -126,11 +126,11 @@ $N$ & $T_{EB}$ & Tarama (kapalı form) & Tarama (MC) & $E[T_{\mathrm{unsync}}]$ 
 
 \subsection{Topoloji, Radyo Modeli ve Trafik (B1/B2)}
 
-Deneyler Contiki-NG (commit \texttt{b6492b29}) ve Cooja \cite{contiki,tschcontiki} ve Cooja \cite{cooja} ile, 14 native Cooja düğümü üzerinde yapılmıştır (Şekil~\ref{fig:topo}). R1 kökü 13 numaralı, R2 kökü 14 numaralı düğümdür; tek numaralı sensörler R1'e (PAN 0x5101), çift numaralılar R2'ye (PAN 0x5102) aittir. Radyo modeli UDGM (Distance Loss), iletim menzili 50 m, girişim menzili 100 m'dir; tüm 15 bağlantı 40 m'dir ve iki ağ arasındaki tek bağlantı 1--4 kenarıdır. Node 4 R2'nin sınır düğümü, Node 2 ise yalnızca Node 4 üzerinden ulaşılabilen alt ağaç düğümüdür. R1 sensörleri 30 s'de bir, R2 sensörleri 10 s'de bir paket gönderir; bu 3 katlık dengesizlik geçişten önce R1 = 0.2, R2 = 0.6 paket/s yük ve Jain indeksi $J = 0.80$ üretir. TSCH profili: 4 kanal, slotframe uzunluğu 7 (minimal hücre 0. dilimde), EB periyodu 4 s.
+Deneyler Contiki-NG \cite{contiki,tschcontiki} (commit \texttt{b6492b29}) ve Cooja \cite{cooja} ile, 14 native Cooja düğümü üzerinde yapılmıştır (Şekil~\ref{fig:topo}). R1 kökü 13 numaralı, R2 kökü 14 numaralı düğümdür; tek numaralı sensörler R1'e (PAN 0x5101), çift numaralılar R2'ye (PAN 0x5102) aittir. Radyo modeli UDGM (Distance Loss), iletim menzili 50 m, girişim menzili 100 m'dir; tüm 15 bağlantı 40 m'dir ve iki ağ arasındaki tek bağlantı 1--4 kenarıdır. Node 4 R2'nin sınır düğümü, Node 2 ise yalnızca Node 4 üzerinden ulaşılabilen alt ağaç düğümüdür. R1 sensörleri 30 s'de bir, R2 sensörleri 10 s'de bir paket gönderir; bu 3 katlık dengesizlik geçişten önce R1 = 0.2, R2 = 0.6 paket/s yük ve Jain indeksi $J = 0.80$ üretir. TSCH profili: 4 kanal, slotframe uzunluğu 7 (minimal hücre 0. dilimde), EB periyodu 4 s.
 
 \begin{figure}
 \centering
-\includegraphics[width=0.5\linewidth]{baseline_topology.png}
+\includegraphics[width=0.87\linewidth]{baseline_topology.png}
 \caption{Çift TSCH topolojisi (m): R1 (13) ve R2 (14) kökleri, 40 m bağlantılar, tek ağlar arası kenar 1--4; taşınan alt ağaç Node 4 + Node 2.}
 \label{fig:topo}
 \end{figure}
@@ -148,7 +148,7 @@ Denetleyici (\texttt{controller/sdn\_controller.js}) Cooja ScriptRunner içinde 
 Yeni yukarı yol (4 $\rightarrow$ 1 $\rightarrow$ 5 $\rightarrow$ 13, telemetriden), ters 1 $\rightarrow$ 4 bağlantısı ve alt ağaç kenarının iki yönü (2 $\leftrightarrow$ 4) için slotframe handle 1'de (uzunluk 7, dilim 1--6) yönlü bağlantı başına bir adanmış hücre ayrılır. Bir hücre ancak iki uç da o dilimi kullanmıyorsa ve (dilim, kanal ofseti) çifti ağda (bölümlü modda her iki ağda) boşsa kabul edilir. Bağlantı başına talep (Node 4 + Node 2: 2 paket/10 s) slotframe başına bir hücrenin (14.3 hücre/s) çok altında olduğundan bir hücre yeterlidir. Contiki TSCH, bir komşuya adanmış TX hücresi bulunduğu anda o komşu için paylaşımlı hücreyi kullanmayı bıraktığından, önce alıcı (RX) hücresi kurulmakta, onun ACK'i alındıktan sonra gönderici (TX) hücresi kurulmaktadır (\textbf{RX-önce-TX}); ters sırada kurulum, RX hücresini kuracak komutun kendisini kilitlediği için geliştirme sırasında gözlenmiştir. Eski hücreler yeni yoldan ilk teslimattan sonra ters sırada (\texttt{UNLINK}) bırakılır.
 
 Hedef ASN şu şekilde hesaplanır:
-\[ \mathrm{target\_asn} = \dfrac{t_{karar} + 20\ \mathrm{s} - t_{ASN0}}{10\ \mathrm{ms}} \]
+\[ \mathrm{target\_asn} \;=\; \dfrac{t_{\mathrm{karar}} + 20\,\mathrm{s} - t_{\mathrm{ASN0}}}{10\,\mathrm{ms}} \]
 yani ön-rezervasyon penceresi 20 s, yaklaşık 2000 dilim ($\approx$285 slotframe) uzunluğundadır. \texttt{SWITCH} komutları önce gönderilir, çünkü geçişi kaçıran bir alt ağaç düğümü ebeveyni ayrıldığında yetim kalır. Komutlar bant içi onaylanır ve 4 s içinde ACK gelmezse en fazla 6 kez yeniden gönderilir. Hedef ASN'de Node 4 ve Node 2 PAN kimliğini ve paylaşımlı hücre kanal ofsetini değiştirir, yeni zaman kaynağını (Node 1; Node 2 için değişmeyen Node 4) ayarlar, \texttt{rpl\_dag\_leave()} ile DODAG'ı bırakır ve yeni ebeveyne 250 ms aralıklı tek noktaya DIS gönderir. Kanal taraması ve yeniden ilişkilendirme yoktur. Uygulamanın okuduğu ASN, TSCH boş dilimleri atladığı için en fazla bir slotframe (70 ms) adımla ilerler; tüm geçişler hedef ASN'nin 7 dilim içinde gerçekleşmiştir.
 
 \subsection{Bölümleme ve Dinamik Ters Yük (B7/B8)}
@@ -191,7 +191,7 @@ Tablo~\ref{tab:main} ve Şekil~\ref{fig:outage}'e göre BBM, Node 4'ü 35.3 s, N
 
 \begin{figure}
 \centering
-\includegraphics[width=0.92\linewidth]{compare_handoff_outage.png}
+\includegraphics[width=1.0\linewidth]{compare_handoff_outage.png}
 \caption{(a) Yeni köke ilk teslimata kadar kesinti (ms, logaritmik) ve (b) geçiş sırasında kaybolan paket sayısı; 3 seed ortalama $\pm$ std, ters MBB B8 senaryosundan.}
 \label{fig:outage}
 \end{figure}
@@ -202,8 +202,8 @@ Temel grupta R2 kökü 2--5 s arasında rastgele bir gecikmeyle ve 1 000 000 ASN
 
 \begin{figure}
 \centering
-\includegraphics[width=0.92\linewidth]{sync_diff_over_time.png}
-\caption{(a) Denetleyicinin 4 s'de bir ölçtüğü kökler arası ASN-0 farkı (µs), A3 zarfı ($\leq$ 240 µs) ve 550 µs alarm eşiği; (b) fark büyüklüğü (µs, logaritmik).}
+\includegraphics[width=1.0\linewidth]{sync_diff_over_time.png}
+\caption{(a) Senkronize 9 koşunun (bölümsüz, bölümlü, dinamik ters; seed 1--3) her birinde denetleyicinin 4 s'de bir aldığı örneklerdeki en büyük kökler arası ASN-0 farkı (µs; $n$ = örnek sayısı), A3 zarfı ($\leq$ 240 µs) ve 550 µs alarm eşiği; (b) fark büyüklüğü (ms): temel gruptaki kök başlangıç farkı ve senkronize gruplarda ölçülen en büyük fark (3 seed, ortalama $\pm$ std).}
 \label{fig:sync}
 \end{figure}
 
@@ -213,7 +213,7 @@ Bölümleme PDR'yi ölçülebilir biçimde değiştirmemiştir (iki modda da \%9
 
 \begin{figure}
 \centering
-\includegraphics[width=0.92\linewidth]{interference_pdr.png}
+\includegraphics[width=1.0\linewidth]{interference_pdr.png}
 \caption{Bölümleme etkisi: (a) PDR (\%), (b) ortalama ve (c) 95. yüzdelik uçtan uca gecikme (ms); 3 seed ortalama $\pm$ std.}
 \label{fig:pdr}
 \end{figure}
@@ -224,8 +224,8 @@ $t = 800$ s'de hızlar yer değiştirdiğinde Node 4 ve Node 2 R1'de iken yükle
 
 \begin{figure}
 \centering
-\includegraphics[width=0.84\linewidth]{dynamic_reverse_timeline.png}
-\caption{B8: Kök başına teslim edilen yük (paket/s, 30 s kutular) ve denetleyicinin Jain indeksi (60 s pencere); dikey çizgiler R2 $\rightarrow$ R1 geçişi, hız değişimi (800 s) ve R1 $\rightarrow$ R2 ters geçişi.}
+\includegraphics[width=1.0\linewidth]{dynamic_reverse_timeline.png}
+\caption{B8: (üst) ölçüm pencerelerinde kök başına teslim edilen yük (paket/s; 300--450 s, 600--800 s, 1100--1500 s) ve (alt) aynı pencerelerdeki Jain indeksi ile denetleyici kararlarındaki $J$ değerleri (60 s pencere); 3 seed ortalaması, gölgeli şeritler $\pm$ std. Dikey çizgiler R2 $\rightarrow$ R1 geçişi, hız değişimi (800 s) ve R1 $\rightarrow$ R2 ters geçişidir; gri bölge hız değişimi ile ters geçiş arasıdır.}
 \label{fig:dyn}
 \end{figure}
 
